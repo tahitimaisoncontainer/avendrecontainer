@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Conteneur 20 pieds DRY d&#x27;occasion — offre spéciale Tahiti Maison Container, une seule unité, prix net livré.">
+
+<title>Conteneur 20 pieds DRY d&#x27;occasion — Tahiti Maison Container</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* Meme compte EmailJS que le site : le devis part au client, avec copie a TMC. */
+var EMAILJS_PUBLIC_KEY='au3T6ceaeV1ANEIkp',
+    EMAILJS_SERVICE_ID='service_i0e49ke',
+    EMAILJS_TEMPLATE_ID='template_wmeo81k';
+if(window.emailjs) emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});
+</script>
+<style>
+:root{--navy:#16202c;--or:#e56535;--or2:#b8501a;--g:#f4f6f8;--s:#fff;--s2:#eef2f6;
+--t:#16202c;--t2:#5d6b7a;--t3:#8d9aa8;--l:#dce3ea;--l2:#c6d0da;--ok:#15795c;--okb:#e6f3ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--g);color:var(--t);font-family:'DM Sans',system-ui,Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 64px}
+/* ─── Bandeau identique au site (repris de index.html) ─── */
+:root{--bg:#14181e;--line:#364252;--text:#f3eee5;--muted:#98a4b5;--accent:#e56535;--accent-2:#ff8f62;--max:1180px}
+.container{width:min(var(--max),calc(100% - 2.4rem));margin:0 auto}
+.topfix{position:fixed;inset:0 0 auto 0;z-index:1000;background:#14181e}
+nav{background:rgba(20,24,30,.96);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-spacer{padding-top:var(--navh,142px);background:#14181e}
+.nav-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.08em;font-size:1.5rem;
+white-space:nowrap;text-decoration:none;color:var(--text)}
+.brand span.o{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:.8rem}
+.btn2{display:inline-flex;align-items:center;justify-content:center;border:none;cursor:pointer;
+padding:1rem 1.35rem;border-radius:999px;font-weight:700;transition:.22s ease;font-size:.95rem;
+white-space:nowrap;text-decoration:none;font-family:'DM Sans',sans-serif}
+.btn2:hover{transform:translateY(-1px)}
+.btn2-p{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 10px 24px rgba(229,101,53,.24)}
+.btn2-s{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--line)}
+.ptabs-wrap{background:#12161d;border-bottom:2px solid var(--line)}
+.ptabs{display:flex;gap:.5rem;padding:.6rem 0 0;max-width:var(--max);margin:0 auto;
+width:min(var(--max),calc(100% - 2.4rem));overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptab{display:flex;align-items:center;gap:.55rem;padding:.7rem 1.4rem;border-radius:12px 12px 0 0;
+font-family:'Bebas Neue',Impact,sans-serif;font-size:1.1rem;letter-spacing:.06em;cursor:pointer;
+transition:.2s;background:rgba(255,255,255,.03);border:1px solid var(--line);border-bottom:none;
+color:var(--muted);text-decoration:none;white-space:nowrap}
+.ptab:hover{color:var(--text)}
+.ptab.active{background:rgba(229,101,53,.13);border-color:var(--accent);color:var(--text)}
+.ptab-badge{font-size:.62rem;font-family:'DM Sans',sans-serif;background:var(--accent);color:#fff;
+padding:.15rem .4rem;border-radius:999px;font-weight:700}
+.ptab-short{display:none}
+@media(max-width:780px){
+ .nav-inner{flex-direction:column;align-items:center;gap:.55rem;padding:.7rem 0;min-height:auto}
+ .brand{font-size:1.1rem}
+ .nav-right{gap:.5rem}
+ .nav-right .btn2{padding:.6rem 1rem;font-size:.85rem}
+ .ptabs{gap:.35rem;padding:.4rem 0 0;width:calc(100% - 1.6rem)}
+ .ptab{flex:1 1 auto;justify-content:center;padding:.6rem .45rem;font-size:1rem;gap:.3rem;border-radius:10px 10px 0 0}
+ .ptab .ptab-badge{display:none}
+ .ptab .ptab-long{display:none}
+ .ptab .ptab-short{display:inline}
+}
+@media(max-width:370px){.ptabs .ptab{font-size:.88rem;padding:.55rem .3rem;letter-spacing:.02em}}
+input::placeholder{color:var(--t3)}
+.rule{height:4px;background:var(--or);border-radius:2px}
+.card{margin-top:22px;background:var(--s);border:1px solid var(--l);border-radius:8px;overflow:hidden;
+box-shadow:0 1px 2px rgba(22,32,44,.06),0 10px 28px rgba(22,32,44,.09);display:grid;grid-template-columns:1.12fr .88fr}
+@media(max-width:880px){.card{grid-template-columns:1fr}}
+.gal{padding:14px;background:var(--s2);display:flex;flex-direction:column;gap:10px}
+.main{position:relative;border-radius:5px;overflow:hidden;background:#0c1116;aspect-ratio:1/1}
+.main img{width:100%;height:100%;object-fit:cover;display:block}
+.flag{position:absolute;left:0;top:14px;background:var(--or);color:#fff;font-family:'Bebas Neue',Impact,sans-serif;
+font-size:17px;letter-spacing:.14em;padding:4px 14px 2px}
+.th{display:flex;gap:6px;flex-wrap:wrap}
+.th button{flex:1 1 60px;max-width:110px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:1;line-height:0}
+.th img{width:100%;height:100%;object-fit:cover}
+.th button[aria-current=true]{border-color:var(--or)}
+.th button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.pan{padding:24px 26px 26px}
+.eb{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or2)}
+h1{font-family:'Bebas Neue',Impact,sans-serif;font-size:36px;line-height:1.02;margin:8px 0 0;letter-spacing:.02em;font-weight:400}
+.h1lieu{color:var(--or)}
+.ref{font-size:12.5px;color:var(--t3);margin-top:5px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+.chip{font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--okb);color:var(--ok)}
+.chip.plain{background:var(--s2);color:var(--t2);border:1px solid var(--l)}
+.desc{margin-top:15px;font-size:14.5px;color:var(--t2);max-width:54ch}
+.f{margin-top:18px}
+.f label{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+select,input{width:100%;font-family:inherit;font-size:15px;color:var(--t);background:var(--s);border:1px solid var(--l2);border-radius:5px;padding:10px 12px}
+select:focus,input:focus{outline:2px solid var(--or);outline-offset:1px;border-color:var(--or)}
+.hint{font-size:12.5px;color:var(--t3);margin-top:7px;max-width:52ch;line-height:1.5}
+.suite{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.suite img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px;cursor:zoom-in;background:var(--s2)}
+.suite img:hover{outline:2px solid var(--or);outline-offset:-2px}
+@media(max-width:860px){.suite{display:none}}
+.tot{margin-top:20px;border-top:2px solid var(--navy);padding-top:14px}
+.tot .k{font-family:'Bebas Neue',Impact,sans-serif;font-size:19px;letter-spacing:.1em;color:var(--t2)}
+.tot .v{font-family:'Bebas Neue',Impact,sans-serif;font-size:56px;line-height:1;color:var(--or);font-variant-numeric:tabular-nums}
+.tot .v small{font-size:23px;letter-spacing:.04em;margin-left:4px}
+.tot .fine{font-size:12.5px;color:var(--t3);margin-top:6px;max-width:46ch}
+.tot0{margin-top:0;margin-bottom:14px;border-top:0;border-bottom:2px solid var(--navy);padding:0 0 12px}
+.tot2{margin-top:16px}
+.tot2 .k{font-size:16px}
+.tot2 .v{font-size:40px}
+.tot2 .v small{font-size:17px}
+.choix{display:flex;flex-direction:column;gap:8px}
+.f label.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--l2);border-radius:5px;
+padding:11px 13px;margin:0;cursor:pointer;font-size:14.5px;font-weight:400;letter-spacing:0;
+text-transform:none;color:var(--t);background:var(--s)}
+.f label.opt:hover{border-color:var(--or)}
+.opt input{width:18px;height:18px;flex:0 0 auto;margin:0;accent-color:var(--or);cursor:pointer}
+.f label.opt:has(input:checked){border-color:var(--or);background:#fff6f0}
+.err{margin-top:9px;font-size:13px;color:#b4341a;background:#fdeeea;border-left:3px solid #b4341a;
+border-radius:0 4px 4px 0;padding:9px 12px}
+.apres{margin-top:11px;font-size:12.5px;line-height:1.5;color:var(--t3);text-align:center}
+.apres a{color:var(--or2)}
+.resv{margin-top:16px;background:#fff6f0;border-left:4px solid var(--or);border-radius:0 5px 5px 0;padding:12px 16px;font-size:13px;color:var(--t2)}
+.resv b{color:var(--t)}
+.form{margin-top:20px;border-top:1px solid var(--l);padding-top:18px}
+.form h2{font-family:'Bebas Neue',Impact,sans-serif;font-size:22px;letter-spacing:.05em;margin:0 0 4px;font-weight:400}
+.form p{margin:0 0 14px;font-size:13.5px;color:var(--t2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.btn{margin-top:14px;width:100%;font-family:'Bebas Neue',Impact,sans-serif;font-size:21px;letter-spacing:.07em;
+background:var(--or);color:#fff;border:0;border-radius:5px;padding:13px 20px 11px;cursor:pointer}
+.btn:hover{background:var(--or2)}
+.btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.msg{margin-top:14px;font-size:13.5px;color:var(--t2);display:none;background:var(--okb);border-radius:6px;padding:14px 16px}
+.msg.on{display:block}
+.msg b{color:var(--ok)}
+.msg.info{background:#fff6f0;color:var(--t2)}
+.msg.info b{color:var(--or2)}
+.msg.info a{color:var(--or2)}
+.wa{display:block;margin-top:12px;text-align:center;background:#25d366;color:#0b3d24;text-decoration:none;
+font-family:'Bebas Neue',Impact,sans-serif;font-size:19px;letter-spacing:.06em;border-radius:5px;padding:11px 16px 9px}
+.wa:hover{background:#1fb857}
+.wa:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.alt{display:block;margin-top:9px;font-size:12.5px;color:var(--t3);text-align:center}
+.steps{margin-top:18px;display:flex;flex-direction:column;gap:7px}
+.step{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--t2)}
+.step b{flex:none;width:19px;height:19px;border-radius:50%;background:var(--navy);color:#fff;
+font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.sold{margin-top:22px;background:var(--navy);color:#fff;border-radius:8px;padding:34px 28px;text-align:center}
+.sold h2{font-family:'Bebas Neue',Impact,sans-serif;font-size:34px;letter-spacing:.06em;margin:0 0 8px;font-weight:400}
+.sold p{margin:0 auto;color:#b9c4cf;font-size:15px;max-width:46ch}
+.sold a{color:var(--or)}
+footer{margin-top:26px;font-size:12px;color:var(--t3);text-align:center;line-height:1.7}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topfix">
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="../../"><span class="o">TMC</span><span> — Tahiti Maison Container</span></a>
+    <div class="nav-right">
+      <a class="btn2 btn2-s" href="../../#qui-sommes-nous">Qui sommes-nous</a>
+      <a class="btn2 btn2-p" href="../../#devis">Demander un devis</a>
+    </div>
+  </div>
+</nav>
+<div class="ptabs-wrap">
+  <div class="ptabs">
+    <a class="ptab" href="../../?p=20">
+      <span class="ptab-long">Conteneur 20 DRY</span><span class="ptab-short">20 DRY</span><span class="ptab-badge">623 451 XPF</span>
+    </a>
+    <a class="ptab" href="../../?p=40">
+      <span class="ptab-long">Conteneur 40 HC</span><span class="ptab-short">40 HC</span><span class="ptab-badge">832 451 XPF</span>
+    </a>
+    <a class="ptab active" href="../../offre-speciale/">
+      <span class="ptab-long">Offre spéciale</span><span class="ptab-short">Offre spéciale</span>
+    </a>
+  </div>
+</div>
+</div>
+<div class="nav-spacer"></div>
+<div class="wrap">
+<div class="card">
+  <div class="gal">
+    <div class="tot tot0">
+      <div class="k">TOTAL NET À PAYER · CONTENEUR 20 DRY</div>
+      <div class="v" id="total">— <small>XPF</small></div>
+      <div class="fine">Prix net, tout compris : conteneur, transport et mise à disposition,
+      livré à <b id="lieu">Papeete</b>. Aucun frais supplémentaire — indiquez votre commune
+      dans le formulaire pour votre prix.</div>
+    </div>
+    <div class="main"><span class="flag">OFFRE SPÉCIALE</span>
+      <img id="mainImg" src="p01-477bae58.jpg" alt="Conteneur 20 pieds DRY d&#x27;occasion"></div>
+    <div class="th" id="thumbs"></div>
+    <div class="suite" id="suite"></div>
+  </div>
+  <div class="pan">
+    <div class="eb">Une seule unité · premier arrivé</div>
+    <h1>Conteneur 20 pieds DRY d&#x27;occasion<span class="h1lieu"> — Papeete</span></h1>
+    <div class="ref">Réf. OPP-2026-02 · Dry 6,06 m · disponible tout de suite</div>
+    <div class="chips"><span class="chip">Intérieur sec</span><span class="chip">Plancher bois sain</span><span class="chip">Portes et joints en place</span><span class="chip plain">Occasion · rouille de surface extérieure</span></div>
+    <p class="desc">Conteneur 20 pieds DRY d&#x27;occasion, type 22G1. Actuellement à Papeete. Intérieur sec et propre, plancher bois en bon état, portes manœuvrables avec leurs barres et leurs joints. L&#x27;extérieur porte la rouille de surface visible sur les photos. Une seule unité, vendue dans l&#x27;état décrit et photographié.</p>
+
+    <div class="resv"><b>Offre sous réserve de disponibilité.</b> L'unité proposée est unique.
+      La vente n'est définitive qu'après confirmation écrite de TMC, adressée au premier acquéreur
+      dont le devis signé nous est parvenu.</div>
+
+    <div class="steps">
+      <div class="step"><b>1</b>Vous éditez votre devis, à votre nom, en un clic.</div>
+      <div class="step"><b>2</b>Vous le retournez signé et daté.</div>
+      <div class="step"><b>3</b>Nous confirmons et vous transmettons les coordonnées de règlement.</div>
+    </div>
+
+    <div class="form">
+      <h2>Ce conteneur m'intéresse</h2>
+      <p>Le devis est établi pour un achat immédiat, à votre nom. Il suffit de le retourner
+      signé et daté pour conclure.</p>
+      <div class="row">
+        <input id="nom" type="text" placeholder="Nom et prénom" autocomplete="name">
+        <input id="tel" type="tel" placeholder="Téléphone" autocomplete="tel">
+      </div>
+      <div class="f"><input id="mail" type="email" placeholder="Adresse e-mail" autocomplete="email"></div>
+      <div class="f"><input id="pose" type="text" placeholder="Lieu de pose et accès camion (ex : terrain plat, accès par piste)"></div>
+      <div class="f">
+        <label for="commune">Commune de livraison</label>
+        <select id="commune"></select>
+        <div class="hint">Le transport est compris dans le prix. Le conteneur se trouve à Papeete.</div>
+      </div>
+
+      <div class="tot tot2">
+        <div class="k">TOTAL NET À PAYER</div>
+        <div class="v" id="total2">— <small>XPF</small></div>
+      </div>
+
+      <div class="f">
+        <label>Vous achetez ce conteneur&nbsp;?</label>
+        <div class="choix">
+          <label class="opt"><input type="radio" name="quand" value="Achat immédiat">
+            <span>Oui, je l'achète maintenant</span></label>
+          <label class="opt"><input type="radio" name="quand" value="Renseignement">
+            <span>Je me renseigne seulement</span></label>
+        </div>
+        <div class="err" id="errq" hidden>Merci de cocher l'une des deux réponses avant d'éditer le devis.</div>
+      </div>
+      <button class="btn" id="go">ÉDITER MON DEVIS</button>
+      <div class="apres">Pour un projet à préparer, voyez
+        <a href="../../?p=20">notre catalogue</a> : disponible toute l'année,
+        au tarif de nos fournisseurs du moment.</div>
+      <div class="msg info" id="info">
+        <b>Pas de devis pour un simple renseignement.</b> Ce conteneur est une unité unique,
+        vendue au premier acquéreur : le devis n'est établi que pour un achat.
+        Pour comparer et préparer un projet, voyez <a href="../../?p=20">notre catalogue</a> :
+        disponible toute l'année, au tarif de nos fournisseurs du moment — ou appelez le 87 22 65 55.
+      </div>
+      <div class="msg" id="msg">
+        <b>Votre devis est téléchargé et vous a été envoyé par mail</b>, avec une copie à Tahiti Maison Container.
+        Signez-le, datez-le, et renvoyez-le — le premier devis signé reçu emporte le conteneur.
+        <a class="wa" id="wa" target="_blank" rel="noopener">ENVOYER MON DEVIS SIGNÉ PAR WHATSAPP</a>
+        <span class="alt">ou par mail à tahitimaisoncontainer@gmail.com — une question avant de signer&nbsp;? 87 22 65 55</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>(function(){
+var PHOTOS = ["p01-477bae58.jpg", "p02-5fa03604.jpg", "p03-31457482.jpg", "p04-acfc7af4.jpg", "p05-10b90ef0.jpg", "p06-82a74a12.jpg", "p07-fc983816.jpg"];
+var COMMUNES = [["Papeete", 10000], ["Pirae", 33892], ["Faa'a", 33892], ["Arue", 33892], ["Punaauia", 38908], ["Mahina", 38908], ["Paea", 45192], ["Tiarei", 45192], ["Papenoo", 45192], ["Papara", 57760], ["Hitiaa", 57760], ["Mahaena", 57760], ["Mataiea", 66559], ["Papeari", 70329], ["Faaone", 76000], ["Taravao", 79127], ["Toahotu", 80384], ["Afaahiti", 80384], ["Vairao", 81641], ["Pueu", 81641], ["Teahupoo", 85411], ["Tautira", 85411], ["Moorea", 100000], ["Raiatea (au quai)", 45000], ["Bora-Bora (au quai)", 45000], ["Tahaa (au quai)", 45000]];
+var PRIX = 470000, MARGE = 70000, TVA = Math.round(70000 * 0.16);
+var REF = "OPP-2026-02", TITRE = "Conteneur 20 pieds DRY d'occasion";
+var MOIS_FR = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+var DATE = (function(){ var j = new Date(); return j.getDate() + ' ' + MOIS_FR[j.getMonth()] + ' ' + j.getFullYear(); })();
+
+function fr(n){ return n.toLocaleString('fr-FR').replace(/ | /g,' '); }
+
+var sel = document.getElementById('commune');
+COMMUNES.forEach(function(c,i){
+  var o = document.createElement('option');
+  o.value = c[1]; o.textContent = c[0]; if(i===0) o.selected = true; sel.appendChild(o);
+});
+
+var th = document.getElementById('thumbs'), mainImg = document.getElementById('mainImg');
+PHOTOS.forEach(function(src,i){
+  var b = document.createElement('button');
+  b.type='button'; b.setAttribute('aria-current', i===0?'true':'false');
+  b.setAttribute('aria-label','Photo '+(i+1));
+  b.innerHTML = '<img src="'+src+'" alt="">';
+  b.onclick = function(){
+    mainImg.src = ''+src;
+    Array.prototype.forEach.call(th.children, function(c){ c.setAttribute('aria-current','false'); });
+    b.setAttribute('aria-current','true');
+  };
+  th.appendChild(b);
+});
+
+// sur ordinateur, la colonne photo se prolonge avec les autres vues du conteneur
+var suite = document.getElementById('suite');
+PHOTOS.slice(1).forEach(function(src){
+  var i = document.createElement('img');
+  i.src = '' + src; i.alt = TITRE; i.loading = 'lazy';
+  i.onclick = function(){ mainImg.src = i.src;
+    Array.prototype.forEach.call(th.children, function(c){ c.setAttribute('aria-current','false'); });
+    window.scrollTo({top:0,behavior:'smooth'}); };
+  suite.appendChild(i);
+});
+
+function total(){ return PRIX + (+sel.value||0) + MARGE + TVA; }
+function maj(){
+  var h = fr(total()) + ' <small>XPF</small>';
+  document.getElementById('total').innerHTML = h;
+  document.getElementById('total2').innerHTML = h;
+  document.getElementById('lieu').textContent = sel.options[sel.selectedIndex].text;
+}
+sel.addEventListener('change', maj); maj();
+
+var U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+var D=['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
+function c99(n){ if(n<20) return U[n];
+  var d=Math.floor(n/10), u=n%10;
+  if(d===7||d===9){ return D[d]+(u===1&&d===7?' et ':'-')+U[10+u]; }
+  return D[d]+(u===0?(d===8?'s':''):(u===1&&d!==8?' et ':'-')+U[u]); }
+function c999(n){ if(n<100) return c99(n);
+  var c=Math.floor(n/100), r=n%100;
+  return (c>1?U[c]+' ':'')+'cent'+(r===0&&c>1?'s':'')+(r?' '+c99(r):''); }
+function lettres(n){ if(n===0) return 'zéro';
+  var m=Math.floor(n/1000000), k=Math.floor((n%1000000)/1000), r=n%1000, p=[];
+  if(m) p.push((m>1?c999(m)+' ':'')+(m>1?'millions':'million'));
+  if(k) p.push((k>1?c999(k)+' ':'')+'mille');
+  if(r) p.push(c999(r));
+  return p.join(' '); }
+
+document.getElementById('go').addEventListener('click', function(){
+  var nom=(document.getElementById('nom').value||'').trim();
+  var tel=(document.getElementById('tel').value||'').trim();
+  var mail=(document.getElementById('mail').value||'').trim();
+  var pose=(document.getElementById('pose').value||'').trim();
+  var coche=document.querySelector('input[name="quand"]:checked');
+  var quand=coche?coche.value:'';
+  document.getElementById('info').classList.remove('on');
+  document.getElementById('errq').hidden = true;
+  if(!quand){
+    document.getElementById('msg').classList.remove('on');
+    document.getElementById('errq').textContent =
+      "Merci de cocher l'une des deux réponses avant d'éditer le devis.";
+    document.getElementById('errq').hidden = false;
+    document.getElementById('errq').scrollIntoView({block:'center'});
+    return;
+  }
+  if(quand !== 'Achat immédiat'){
+    document.getElementById('msg').classList.remove('on');
+    document.getElementById('info').classList.add('on');
+    document.getElementById('info').scrollIntoView({block:'center'});
+    return;
+  }
+  if(!nom){ document.getElementById('nom').focus(); return; }
+  if(!tel){ document.getElementById('tel').focus(); return; }
+  if(!mail || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){
+    document.getElementById('errq').textContent =
+      "Merci d'indiquer votre adresse e-mail : le devis vous y est envoyé, et c'est ce mail qui fait foi sur l'ordre d'arrivée.";
+    document.getElementById('errq').hidden = false;
+    document.getElementById('mail').focus();
+    document.getElementById('errq').scrollIntoView({block:'center'});
+    return;
+  }
+  var commune=sel.options[sel.selectedIndex].text, T=total();
+  var jsPDF=window.jspdf.jsPDF, d=new jsPDF({unit:'mm',format:'a4'});
+  var W=210, M=16;
+  d.setFillColor(22,32,44); d.rect(0,0,W,34,'F');
+  d.setTextColor(244,113,45); d.setFont('helvetica','bold'); d.setFontSize(22); d.text('TMC',M,17);
+  d.setTextColor(255,255,255); d.setFontSize(12); d.text('Tahiti Maison Container',M+21,17);
+  d.setFont('helvetica','normal'); d.setFontSize(7.5); d.setTextColor(150,163,177);
+  d.text('Conteneurs maritimes · livraison · aménagement',M,23);
+  d.setFont('helvetica','bold'); d.setFontSize(20); d.setTextColor(255,255,255); d.text('DEVIS',W-M,16,{align:'right'});
+  d.setFont('helvetica','normal'); d.setFontSize(7.5); d.setTextColor(150,163,177);
+  d.text('Réf. TMC-'+REF,W-M,21.5,{align:'right'});
+  d.text('Date : '+DATE,W-M,25,{align:'right'});
+  d.setFillColor(244,113,45); d.rect(0,34,W,1.6,'F');
+
+  var y=46;
+  d.setTextColor(138,151,166); d.setFontSize(7); d.setFont('helvetica','bold');
+  d.text('ÉMETTEUR',M,y); d.text('CLIENT',W/2+2,y);
+  d.setTextColor(27,39,52); d.setFontSize(10.5); d.text('Tahiti Maison Container',M,y+6);
+  d.text(nom,W/2+2,y+6);
+  d.setFont('helvetica','normal'); d.setFontSize(9); d.setTextColor(93,107,122);
+  d.text('N° Tahiti : 710194',M,y+11.5);
+  d.text('Tél. 87 22 65 55',M,y+16.5);
+  d.text('tahitimaisoncontainer@gmail.com',M,y+21.5);
+  if(tel) d.text('Tél. '+tel,W/2+2,y+11.5);
+  if(mail) d.text(mail,W/2+2,y+16.5);
+  d.text('Livraison : '+commune+(pose?' — '+pose:''),W/2+2,y+21.5,{maxWidth:W/2-M-2});
+
+  y=y+32;
+  d.setFillColor(22,32,44); d.rect(M,y,W-2*M,9,'F');
+  d.setTextColor(255,255,255); d.setFont('helvetica','bold'); d.setFontSize(7.5);
+  d.text('DÉSIGNATION',M+4,y+6); d.text('MONTANT NET (XPF)',W-M-4,y+6,{align:'right'});
+  y=y+9;
+  d.setDrawColor(227,233,239); d.setFillColor(255,255,255);
+  d.rect(M,y,W-2*M,17,'FD');
+  d.setTextColor(27,39,52); d.setFont('helvetica','bold'); d.setFontSize(10.5);
+  d.text(TITRE,M+4,y+7);
+  d.setFont('helvetica','normal'); d.setFontSize(8.2); d.setTextColor(138,151,166);
+  d.text('Mise à disposition et livraison incluses — '+commune,M+4,y+12.5);
+  d.setFont('helvetica','bold'); d.setFontSize(11); d.setTextColor(27,39,52);
+  d.text(fr(T),W-M-4,y+9,{align:'right'});
+
+  y=y+25;
+  d.setFillColor(22,32,44); d.rect(W-M-88,y,88,14,'F');
+  d.setTextColor(255,255,255); d.setFont('helvetica','bold'); d.setFontSize(9);
+  d.text('TOTAL NET À PAYER',W-M-84,y+9);
+  d.setTextColor(244,113,45); d.setFontSize(13); d.text(fr(T)+' XPF',W-M-4,y+9,{align:'right'});
+
+  y=y+22;
+  d.setTextColor(93,107,122); d.setFont('helvetica','italic'); d.setFontSize(9);
+  d.text('Arrêter le présent devis à la somme de : '+lettres(T)+' francs (XPF '+fr(T)+' net).',M,y,{maxWidth:W-2*M});
+
+  y=y+14;
+  d.setFillColor(255,248,243); d.rect(M,y,W-2*M,30,'F');
+  d.setFillColor(244,113,45); d.rect(M,y,1.4,30,'F');
+  d.setTextColor(164,104,47); d.setFont('helvetica','bold'); d.setFontSize(7.5);
+  d.text('CONDITIONS',M+5,y+6);
+  d.setTextColor(61,75,90); d.setFont('helvetica','normal'); d.setFontSize(8.6);
+  d.text('Offre sous réserve de disponibilité. L\'unité proposée est unique. La vente n\'est définitive '
+    +'qu\'après confirmation écrite de TMC, adressée au premier acquéreur dont le devis signé nous est '
+    +'parvenu. Conteneur d\'occasion vendu dans l\'état décrit et photographié. Règlement à la commande, '
+    +'par virement ; les coordonnées bancaires sont communiquées avec la confirmation.',
+    M+5,y+11.5,{maxWidth:W-2*M-10,lineHeightFactor:1.45});
+
+  y=y+38;
+  d.setDrawColor(244,113,45); d.setLineWidth(0.6); d.line(M,y,W-M,y);
+  d.setTextColor(27,39,52); d.setFont('helvetica','bold'); d.setFontSize(9.5);
+  d.text('Pour accepter ce devis, merci de le retourner signé et daté par mail à tahitimaisoncontainer@gmail.com',
+    M,y+7,{maxWidth:W-2*M});
+  d.setFont('helvetica','normal'); d.setFontSize(8.4); d.setTextColor(93,107,122);
+  d.text('Date et signature du client, précédées de la mention « bon pour accord » :',M,y+16);
+  d.setDrawColor(198,208,218); d.setLineWidth(0.3);
+  d.rect(M,y+19,78,26); d.rect(W-M-78,y+19,78,26);
+  d.setFontSize(7.5); d.setTextColor(138,151,166);
+  d.text('Le client',M+3,y+24); d.text('Tahiti Maison Container',W-M-75,y+24);
+
+  d.setFontSize(7); d.setTextColor(138,151,166);
+  d.text('Tahiti Maison Container — N° Tahiti 710194 — Domaine Vaitarua, Afaahiti, Tahiti — 87 22 65 55',M,287);
+
+  var f='Devis_TMC-'+REF+'_'+nom.toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'')+'.pdf';
+  d.save(f);
+
+  /* ── Copie du devis dans le corps d'un mail : au client, avec copie a TMC ── */
+  (function(){
+    var B  = 'padding:10px 11px;border-bottom:1px solid #f1f5f9;font-size:11px;color:#1a1e28;font-family:Arial,sans-serif;';
+    var BR = B + 'text-align:right;font-weight:700;';
+    var BC = B + 'text-align:center;font-weight:900;color:#e56535;font-size:13px;';
+    var BM = B + 'color:#94a3b8;font-size:10px;';
+    var ACCEPT = "POUR ACCEPTER : imprimez ce devis, signez-le et datez-le avec la mention " +
+      "« bon pour accord », puis renvoyez-le par mail à tahitimaisoncontainer@gmail.com. " +
+      "Le premier devis signé reçu emporte le conteneur.";
+    var rows =
+      '<tr><td style="' + B + '">' + TITRE +
+      '<br><span style="color:#94a3b8;font-size:10px">Réf. ' + REF +
+      ' · une seule unité · livré à ' + commune +
+      '<br>Prix net à payer, tout compris : conteneur, transport et mise à disposition.</span></td>' +
+      '<td style="' + BC + '">1</td>' +
+      '<td style="' + BR + '">' + fr(T) + ' XPF</td>' +
+      '<td style="' + BM + 'text-align:center">net</td>' +
+      '<td style="' + BR + '">' + fr(T) + ' XPF</td></tr>';
+
+    var params = {
+      devis_num: 'TMC-' + REF, devis_date: DATE,
+      client_nom: nom, client_type: 'Offre spéciale', client_entreprise: '—',
+      client_tel: tel, client_email: mail, email: mail,
+      commune: commune, commune_val: '', delivery_cost: 0,
+      quantite: '1', quantite_num: 1,
+      rows_html: rows,
+      detail_html: '',
+      lettres_html: lettres(T) + ' francs (XPF ' + fr(T) + ' net)',
+      msg_row: (pose ? 'Lieu de pose et accès camion : ' + pose + ' — ' : '') + ACCEPT,
+      message: (pose ? 'Lieu de pose et accès camion : ' + pose + ' — ' : '') + ACCEPT,
+      total: fr(T) + ' XPF net',
+      total_ttc: fr(T) + ' XPF net',
+      total_ht: '—', total_tva: '—',
+      prix_unitaire: fr(T) + ' XPF net', livraison: 'Incluse — ' + commune,
+      cout_operationnel: 'Inclus', surcharge: 'Non', frais_gestion: 'Non',
+      validite: "jusqu'à la vente du conteneur",
+      cond_validite: "Offre sous réserve de disponibilité : l'unité proposée est unique. " +
+        "La vente n'est définitive qu'après confirmation écrite de TMC, adressée au premier " +
+        "acquéreur dont le devis signé nous est parvenu.",
+      paiement_condition: "Règlement à la commande, par virement. Les coordonnées bancaires " +
+        "sont communiquées avec la confirmation.",
+      ile: ''
+    };
+    var alerte = document.getElementById('errq');
+    if (!window.emailjs) { return; }
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params).catch(function(e){
+      alerte.textContent = "Votre devis est bien téléchargé, mais l'envoi par mail n'a pas abouti. " +
+        "Renvoyez-le-nous par WhatsApp ou à tahitimaisoncontainer@gmail.com.";
+      alerte.hidden = false;
+    });
+  })();
+
+  var txt = 'Bonjour, je vous envoie mon devis signé pour l\'offre ' + REF + '.'
+    + '\n' + TITRE
+    + '\nNom : ' + nom
+    + '\nLivraison : ' + commune + (pose ? ' — ' + pose : '')
+    + (quand ? '\nDélai : ' + quand : '')
+    + '\nTotal net : ' + fr(T) + ' XPF';
+  document.getElementById('wa').href = 'https://wa.me/68989785166?text=' + encodeURIComponent(txt);
+  document.getElementById('msg').classList.add('on');
+  document.getElementById('msg').scrollIntoView({block:'center'});
+});
+
+})();
+</script>
+
+<script>
+/* hauteur réelle du bloc fixe (menu + onglets) : le contenu se décale d'autant */
+(function(){var n=document.querySelector('.topfix');
+function h(){document.documentElement.style.setProperty('--navh',
+  Math.round(n.getBoundingClientRect().height)+'px');}
+h();addEventListener('resize',h);addEventListener('load',h);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(h);})();
+</script>
+<footer>
+  Tahiti Maison Container — N° Tahiti 710194 — Domaine Vaitarua, Afaahiti, Tahiti<br>
+  87 22 65 55 · tahitimaisoncontainer@gmail.com<br>
+  Page privée, non référencée. Offre OPP-2026-02 du 29 août 2026.
+</footer>
+</div>
+</body>
+</html>

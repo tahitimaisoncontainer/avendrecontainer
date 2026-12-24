@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 890" role="img" aria-labelledby="title desc">
+<title id="title">Illustration de plan 2D coté : deux chambres dans deux conteneurs 40 HC</title><desc id="desc">Exemple de distribution de deux conteneurs côte à côte, de 12,19 mètres par 4,88 mètres hors tout. Deux chambres, séjour et cuisine, salle d’eau avec WC. Schéma illustratif, indépendant de la configuration et du prix sélectionnés.</desc>
+<rect x="0" y="0" width="1440" height="890" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="76" y="56" text-anchor="start" font-family="Arial,sans-serif" font-size="20" fill="#c9532e" font-weight="700">TMC  /  PLAN DE PRINCIPE</text>
+<text x="76" y="103" text-anchor="start" font-family="Arial,sans-serif" font-size="38" fill="#24483e" font-weight="700">Un exemple avec deux chambres</text>
+<text x="76" y="138" text-anchor="start" font-family="Arial,sans-serif" font-size="23" fill="#63796f" font-weight="400">2 × 40 HC côte à côte · distribution illustrative</text>
+<rect x="175" y="238" width="1097.1" height="439.2" rx="0" fill="#f9faf7" stroke="#24483e" stroke-width="5"/>
+<rect x="184" y="247" width="360" height="206.1" rx="0" fill="#eff3eb" stroke="none" stroke-width="1"/>
+<rect x="184" y="462.1" width="360" height="206.1" rx="0" fill="#eff3eb" stroke="none" stroke-width="1"/>
+<rect x="553" y="247" width="710.0999999999999" height="421.2" rx="0" fill="#fbf5e9" stroke="none" stroke-width="1"/>
+<rect x="1051.6" y="462.1" width="211.5" height="206.1" rx="0" fill="#eaf2f3" stroke="none" stroke-width="1"/>
+<line x1="180" y1="457.6" x2="1267.1" y2="457.6" stroke="#9eaaa1" stroke-width="1.5" stroke-dasharray="7 7"/>
+<text x="1258.1" y="446.6" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#718579" font-weight="400">jonction des modules</text>
+<rect x="207" y="287" width="171" height="126" rx="5" fill="#ffffff" stroke="#9eafa3" stroke-width="2"/>
+<rect x="211" y="291" width="39" height="118" rx="3" fill="#e5ebe1" stroke="#b1beb3" stroke-width="1"/>
+<line x1="255" y1="290" x2="255" y2="410" stroke="#b7c3b8" stroke-width="2"/>
+<rect x="464" y="271" width="58" height="157" rx="0" fill="#e1e8dc" stroke="#aebbaa" stroke-width="1"/>
+<line x1="464" y1="310" x2="522" y2="310" stroke="#aebbaa" stroke-width="1"/>
+<line x1="464" y1="349" x2="522" y2="349" stroke="#aebbaa" stroke-width="1"/>
+<line x1="464" y1="388" x2="522" y2="388" stroke="#aebbaa" stroke-width="1"/>
+<rect x="207" y="502.1" width="171" height="126" rx="5" fill="#ffffff" stroke="#9eafa3" stroke-width="2"/>
+<rect x="211" y="506.1" width="39" height="118" rx="3" fill="#e5ebe1" stroke="#b1beb3" stroke-width="1"/>
+<line x1="255" y1="505.1" x2="255" y2="625.1" stroke="#b7c3b8" stroke-width="2"/>
+<rect x="464" y="486.1" width="58" height="157" rx="0" fill="#e1e8dc" stroke="#aebbaa" stroke-width="1"/>
+<line x1="464" y1="525.1" x2="522" y2="525.1" stroke="#aebbaa" stroke-width="1"/>
+<line x1="464" y1="564.1" x2="522" y2="564.1" stroke="#aebbaa" stroke-width="1"/>
+<line x1="464" y1="603.1" x2="522" y2="603.1" stroke="#aebbaa" stroke-width="1"/>
+<text x="419" y="335" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#24483e" font-weight="700">CHAMBRE 1</text>
+<text x="419" y="366" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64796f" font-weight="400">4,00 × 2,29 m*</text>
+<text x="419" y="549.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#24483e" font-weight="700">CHAMBRE 2</text>
+<text x="419" y="580.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64796f" font-weight="400">4,00 × 2,29 m*</text>
+<line x1="184" y1="457.6" x2="548.5" y2="457.6" stroke="#24483e" stroke-width="9"/>
+<line x1="548.5" y1="241" x2="548.5" y2="674.2" stroke="#24483e" stroke-width="9"/>
+<line x1="548.5" y1="353" x2="548.5" y2="425" stroke="#fbf5e9" stroke-width="12"/>
+<line x1="548.5" y1="353" x2="620.5" y2="353" stroke="#4c7764" stroke-width="2"/>
+<path d="M 548.5 425 A 72 72 0 0 0 620.5 353" fill="none" stroke="#7b9989" stroke-width="1.5"/>
+<line x1="548.5" y1="567.6" x2="548.5" y2="639.6" stroke="#fbf5e9" stroke-width="12"/>
+<line x1="548.5" y1="567.6" x2="620.5" y2="567.6" stroke="#4c7764" stroke-width="2"/>
+<path d="M 548.5 639.6 A 72 72 0 0 0 620.5 567.6" fill="none" stroke="#7b9989" stroke-width="1.5"/>
+<rect x="690" y="278" width="193" height="66" rx="8" fill="#e3b98f" stroke="#ad8d6d" stroke-width="2"/>
+<rect x="690" y="278" width="193" height="16" rx="5" fill="#d5aa7f" stroke="none" stroke-width="1"/>
+<line x1="754" y1="296" x2="754" y2="342" stroke="#b99168" stroke-width="1"/>
+<line x1="819" y1="296" x2="819" y2="342" stroke="#b99168" stroke-width="1"/>
+<rect x="735" y="373" width="110" height="55" rx="10" fill="#ffffff" stroke="#c3ae93" stroke-width="2"/>
+<text x="800" y="505" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#24483e" font-weight="700">SÉJOUR</text>
+<text x="800" y="537" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#7b806b" font-weight="400">Circulation &amp; espace de vie</text>
+<rect x="1085" y="259" width="164" height="54" rx="0" fill="#e4d5b9" stroke="#b9a98c" stroke-width="2"/>
+<rect x="1195" y="313" width="54" height="108" rx="0" fill="#e4d5b9" stroke="#b9a98c" stroke-width="2"/>
+<rect x="1098" y="269" width="54" height="33" rx="5" fill="#fff" stroke="#aeac9c" stroke-width="1"/>
+<circle cx="1210" cy="340" r="8" fill="none" stroke="#9b9688" stroke-width="2"/>
+<circle cx="1234" cy="340" r="8" fill="none" stroke="#9b9688" stroke-width="2"/>
+<circle cx="1210" cy="365" r="8" fill="none" stroke="#9b9688" stroke-width="2"/>
+<circle cx="1234" cy="365" r="8" fill="none" stroke="#9b9688" stroke-width="2"/>
+<text x="1127" y="380" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#24483e" font-weight="700">CUISINE</text>
+<text x="1127" y="408" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#7b806b" font-weight="400">ouverte</text>
+<line x1="1051.6" y1="462.1" x2="1263.1" y2="462.1" stroke="#24483e" stroke-width="8"/>
+<line x1="1051.6" y1="462.1" x2="1051.6" y2="668.2" stroke="#24483e" stroke-width="8"/>
+<line x1="1051.6" y1="502.1" x2="1051.6" y2="574.1" stroke="#fbf5e9" stroke-width="12"/>
+<line x1="1051.6" y1="574.1" x2="1123.6" y2="574.1" stroke="#4c7764" stroke-width="2"/>
+<path d="M 1051.6 502.1 A 72 72 0 0 1 1123.6 574.1" fill="none" stroke="#7b9989" stroke-width="1.5"/>
+<text x="1162.6" y="495.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#24483e" font-weight="700">SALLE D’EAU / WC</text>
+<rect x="1173.6" y="574.1" width="78" height="78" rx="3" fill="#ffffff" stroke="#95aeb0" stroke-width="2"/>
+<line x1="1173.6" y1="574.1" x2="1251.6" y2="652.1" stroke="#c1d1d1" stroke-width="1"/>
+<line x1="1251.6" y1="574.1" x2="1173.6" y2="652.1" stroke="#c1d1d1" stroke-width="1"/>
+<rect x="1072.6" y="607.1" width="44" height="18" rx="3" fill="#fff" stroke="#95aeb0" stroke-width="1"/>
+<ellipse cx="1094.6" cy="636.1" rx="19" ry="23" fill="#ffffff" stroke="#95aeb0" stroke-width="2"/>
+<rect x="1172.6" y="513.1" width="76" height="43" rx="5" fill="#fff" stroke="#95aeb0" stroke-width="2"/>
+<line x1="250" y1="238" x2="440" y2="238" stroke="#ffffff" stroke-width="10"/>
+<line x1="250" y1="235" x2="440" y2="235" stroke="#4f9caa" stroke-width="2"/>
+<line x1="250" y1="241" x2="440" y2="241" stroke="#4f9caa" stroke-width="2"/>
+<line x1="720" y1="238" x2="935" y2="238" stroke="#ffffff" stroke-width="10"/>
+<line x1="720" y1="235" x2="935" y2="235" stroke="#4f9caa" stroke-width="2"/>
+<line x1="720" y1="241" x2="935" y2="241" stroke="#4f9caa" stroke-width="2"/>
+<line x1="250" y1="677.2" x2="440" y2="677.2" stroke="#ffffff" stroke-width="10"/>
+<line x1="250" y1="674.2" x2="440" y2="674.2" stroke="#4f9caa" stroke-width="2"/>
+<line x1="250" y1="680.2" x2="440" y2="680.2" stroke="#4f9caa" stroke-width="2"/>
+<line x1="960" y1="677.2" x2="1010" y2="677.2" stroke="#ffffff" stroke-width="10"/>
+<line x1="960" y1="674.2" x2="1010" y2="674.2" stroke="#4f9caa" stroke-width="2"/>
+<line x1="960" y1="680.2" x2="1010" y2="680.2" stroke="#4f9caa" stroke-width="2"/>
+<line x1="814" y1="677.2" x2="895" y2="677.2" stroke="#fff" stroke-width="12"/>
+<line x1="814" y1="677.2" x2="814" y2="596.2" stroke="#4c7764" stroke-width="2"/>
+<path d="M 895 677.2 A 81 81 0 0 0 814 596.2" fill="none" stroke="#7b9989" stroke-width="1.5"/>
+<text x="854" y="706.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#63796f" font-weight="400">ENTRÉE</text>
+<line x1="175" y1="232" x2="175" y2="188" stroke="#80948b" stroke-width="1"/>
+<line x1="1272.1" y1="232" x2="1272.1" y2="188" stroke="#80948b" stroke-width="1"/>
+<line x1="175" y1="198" x2="1272.1" y2="198" stroke="#45685b" stroke-width="1.5"/>
+<line x1="169" y1="204" x2="181" y2="192" stroke="#45685b" stroke-width="2"/>
+<line x1="1266.1" y1="204" x2="1278.1" y2="192" stroke="#45685b" stroke-width="2"/>
+<rect x="659.55" y="181" width="128" height="30" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="723.55" y="203" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" fill="#24483e" font-weight="600">12,19 m</text>
+<line x1="1278.1" y1="238" x2="1324" y2="238" stroke="#80948b" stroke-width="1"/>
+<line x1="1278.1" y1="677.2" x2="1324" y2="677.2" stroke="#80948b" stroke-width="1"/>
+<line x1="1314" y1="238" x2="1314" y2="677.2" stroke="#45685b" stroke-width="1.5"/>
+<line x1="1308" y1="244" x2="1320" y2="232" stroke="#45685b" stroke-width="2"/>
+<line x1="1308" y1="683.2" x2="1320" y2="671.2" stroke="#45685b" stroke-width="2"/>
+<text x="1298" y="457.6" transform="rotate(-90 1298 457.6)" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" fill="#24483e" font-weight="600">4,88 m</text>
+<line x1="184" y1="685.2" x2="184" y2="744.2" stroke="#80948b" stroke-width="1"/>
+<line x1="544" y1="685.2" x2="544" y2="744.2" stroke="#80948b" stroke-width="1"/>
+<line x1="184" y1="754.2" x2="544" y2="754.2" stroke="#45685b" stroke-width="1.5"/>
+<line x1="178" y1="760.2" x2="190" y2="748.2" stroke="#45685b" stroke-width="2"/>
+<line x1="538" y1="760.2" x2="550" y2="748.2" stroke="#45685b" stroke-width="2"/>
+<rect x="300.0" y="737.2" width="128" height="30" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="364.0" y="759.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" fill="#24483e" font-weight="600">4,00 m*</text>
+<line x1="76" y1="795" x2="1364" y2="795" stroke="#dce4de" stroke-width="1"/>
+<text x="76" y="828" text-anchor="start" font-family="Arial,sans-serif" font-size="21" fill="#c9532e" font-weight="700">ILLUSTRATION · Exemple indépendant de votre configuration et du prix affiché.</text>
+<text x="76" y="857" text-anchor="start" font-family="Arial,sans-serif" font-size="18" fill="#63796f" font-weight="400">* Cotes intérieures de dessin, non mesurées. Parois, jonctions et ouvertures à valider lors de l’étude.</text>
+</svg>

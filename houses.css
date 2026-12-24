@@ -1,0 +1,87 @@
+/* Catalogue des maisons sur plan. */
+.house-feature{display:grid;grid-template-columns:1.2fr 1fr;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.house-cover{position:relative;background:#e7eee8;min-width:0}.house-cover>img{width:100%;height:100%;object-fit:contain}.house-cover>span{position:absolute;bottom:14px;left:14px;right:14px;width:fit-content;background:#153f38ed;color:white;border-radius:5px;font-size:.875rem;padding:7px 12px}
+.house-intro{padding:clamp(24px,3vw,42px)}.house-intro h2{font-size:2.5rem;margin-bottom:14px}.house-intro>p{color:var(--muted);font-size:1rem}
+.house-specs{display:grid;grid-template-columns:1fr 1fr;gap:20px 15px;margin:26px 0}.house-specs>div{border-bottom:1px solid var(--line);padding-bottom:14px}.house-specs dt{color:var(--muted);font-size:.875rem}.house-specs dd{margin:5px 0 0;font-size:1.15rem;font-weight:700}.house-specs dd small{display:block;font-size:.875rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.house-price{padding:18px;background:#eef5ef;border-radius:8px;margin-bottom:20px}.house-price>strong{font-size:1.55rem;color:var(--green)}.house-price p{margin:7px 0 0;font-size:.94rem;color:#476256}.house-actions{display:flex;flex-direction:column;gap:10px}.house-actions .btn{min-height:48px}
+.house-section{padding-top:45px;margin-top:35px;border-top:1px solid var(--line)}.house-section-heading{max-width:740px}.house-section-heading p,.house-plan-layout>div>p,.house-options p{color:var(--muted)}.house-section h2{margin-bottom:12px;font-size:1.85rem}
+.house-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:25px}.house-gallery button{padding:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;text-align:left;background:white}.house-gallery img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#eaf0e9}.house-gallery button>span{display:block;padding:14px 18px;font-size:.94rem}
+.house-plan-layout{display:grid;grid-template-columns:1fr 1fr;gap:35px}.house-plan-layout>div{min-width:0}.house-variants{margin:22px 0;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.house-variants legend{font-size:.94rem;font-weight:700;margin-bottom:10px}.house-variants label{display:flex;gap:10px;padding:14px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:white}.house-variants label:has(input:checked){border:2px solid var(--orange);padding:13px;background:#fff4eb}.house-variants input{accent-color:var(--orange);width:18px;height:18px;flex-shrink:0}.house-variants strong,.house-variants small{display:block}.house-variants small{margin-top:5px;font-size:.875rem;letter-spacing:0;font-weight:400;color:var(--muted)}
+.house-variant-image,.house-plan-card>button{padding:0;border:1px solid var(--line);background:white;width:100%;border-radius:9px;overflow:hidden;cursor:zoom-in}.house-variant-image img{width:100%;aspect-ratio:3/2;object-fit:contain}.house-variant-image>span,.house-plan-card>button>span{display:block;padding:12px;font-size:.94rem;color:var(--green);font-weight:700}.house-plan-card{background:white;border:1px solid var(--line);border-radius:12px;padding:24px}.house-plan-card h3{font-size:1.3rem}.house-plan-card img{width:100%;height:auto;object-fit:contain}.house-plan-card .btn{margin-top:18px;width:100%}.house-note{font-size:.875rem;color:var(--muted);margin-top:14px!important;line-height:1.65}
+.house-options{display:grid;grid-template-columns:1fr 1fr;gap:35px}.house-options ul{padding-left:20px;margin-bottom:0}.house-options li{margin-bottom:10px}.house-request{display:grid;grid-template-columns:1fr 1fr;gap:30px;background:#eaf1eb;border-radius:12px;padding:30px;border:1px solid var(--line)}.house-request>div>p{color:var(--muted)}#house-form{padding:0}#house-form>.btn{margin-top:20px;width:100%;min-height:48px}.house-request-result{grid-column:1/-1;border-top:1px solid #bed1c2;padding-top:25px}.house-request-result .btn{margin-top:15px;min-height:48px}.house-request-result textarea{min-height:260px;background:#fff;font-size:1rem;padding:15px;line-height:1.65}
+#house-plan,#house-request,.house-request-result{scroll-margin-top:115px}
+.home-house-teaser{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:25px 0}.home-house-teaser>img{width:100%;height:260px;object-fit:contain;background:#e7eee8}.home-house-teaser>div{padding:22px 28px 22px 0}.home-house-teaser p{color:var(--muted)}.home-house-teaser h2{font-size:1.65rem}.home-house-teaser .eyebrow{font-size:.875rem}
+@media(min-width:1101px){header nav{gap:20px;font-size:.94rem}.brand .logo-window{width:195px}}
+@media(max-width:1100px){header{height:auto;padding:10px 4% 0;flex-wrap:wrap;gap:5px}.brand{flex:1}header nav{order:3;width:100%;flex-basis:100%;justify-content:space-between;gap:12px}header nav a{font-size:.94rem;min-height:48px}.house-feature{grid-template-columns:1fr 1fr}.house-intro{padding:24px}.house-intro h2{font-size:2rem}#house-plan,#house-request,.house-request-result,#step-content{scroll-margin-top:160px}}
+@media(max-width:800px){
+ header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}header nav a{padding:9px 3px;min-height:44px;font-size:.875rem;display:flex;align-items:center;justify-content:center;white-space:normal;text-align:center}
+ .house-feature{grid-template-columns:1fr}.house-cover>img{height:auto;aspect-ratio:3/2}.house-cover>span{font-size:.875rem;left:8px;right:8px;bottom:8px;padding:5px 8px}.house-intro{padding:22px 18px}.house-intro .eyebrow{font-size:.875rem;letter-spacing:.05em}.house-intro h2{font-size:2rem}.house-specs{gap:16px 10px}.house-specs dd{font-size:1.05rem}.house-price>strong{font-size:1.4rem}.house-actions .btn{font-size:.94rem;padding-inline:12px}
+ .house-gallery,.house-plan-layout,.house-options,.house-request{grid-template-columns:1fr}.house-gallery{gap:16px}.house-section{padding-top:28px;margin-top:28px}.house-section h2{font-size:1.6rem}.house-plan-card{padding:18px}.house-plan-layout{gap:24px}.house-variants{gap:9px}.house-variants label{padding:12px 10px;gap:7px}.house-variants label:has(input:checked){padding:11px 9px}.house-variants strong{font-size:.94rem}.house-request{padding:22px 18px;gap:15px}.house-request-result{grid-column:auto}.house-request .contact-number{font-size:1.8rem}.house-options{gap:15px}
+ .home-house-teaser{grid-template-columns:1fr;gap:0}.home-house-teaser>div{padding:22px}.home-house-teaser>img{height:auto;aspect-ratio:3/2}.home-house-teaser h2{font-size:1.5rem}
+ #house-plan,#house-request,.house-request-result,#step-content{scroll-margin-top:175px}
+}
+@media print{.house-actions,#house-form,.house-request-result{display:none}}
+
+/* R17: accès distincts aux conteneurs et à l'aménagement. */
+@media(min-width:1251px){header nav{gap:18px}}
+@media(max-width:1250px) and (min-width:801px){header{height:auto;flex-wrap:wrap;padding:10px 4% 0;gap:5px}.brand{flex:1}header nav{order:3;width:100%;flex-basis:100%;justify-content:space-between;gap:12px}header nav a{font-size:.94rem;min-height:48px}}
+@media(max-width:800px){header nav{grid-template-columns:repeat(4,minmax(0,1fr))}header nav a{font-size:.875rem;min-height:48px}.house-interiors img{aspect-ratio:auto;height:340px;object-fit:contain}}
+@media(max-width:360px){header nav{grid-template-columns:repeat(3,minmax(0,1fr))}#house-plan,#house-request,.house-request-result,#step-content{scroll-margin-top:225px}}
+
+@media(min-width:801px){.house-gallery.house-interiors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Garder le mot-symbole entier dans chaque largeur du bandeau. */
+.brand .logo-window .logo-wordmark{width:127.8%;height:auto;left:-15%;top:50%;transform:translateY(-60%)}
+
+/* Photo principale alignée en haut, sans bande de remplissage sur ordinateur. */
+@media(min-width:801px){.house-cover{align-self:start}.house-cover>img{height:auto;object-fit:contain}}
+
+.house-intro{align-self:center}.house-details{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;padding:28px;border-top:1px solid var(--line)}.house-details .house-specs{margin:0;align-content:start}.house-purchase{min-width:0}.house-purchase .house-price{margin-bottom:16px}
+@media(max-width:800px){.house-details{grid-template-columns:1fr;gap:22px;padding:22px 18px}}
+
+/* R21 : contrôle des espacements, des galeries et des largeurs. */
+.hero-illustration{width:100%;min-width:0}
+@media(min-width:801px){.hero-illustration .hero-bg{object-fit:cover}}
+.house-cover>img,.house-gallery img{height:auto;aspect-ratio:auto}
+.house-gallery button{display:flex;flex-direction:column;justify-content:flex-start}
+.house-gallery button>span{margin-top:auto;width:100%}
+.gallery button{display:flex;flex-direction:column;justify-content:flex-start}
+.gallery img,.thumbs img{object-fit:cover}
+.gallery span{width:100%;flex:1}
+.offer{display:flex;flex-direction:column}
+.offer>div{display:flex;flex-direction:column;flex:1;min-width:0}
+.offer .offer-availability{margin-top:auto}
+.offer>div>.btn{align-self:flex-start;margin-top:0}
+#choix-offres,#house-plan,#house-request,.house-request-result,#step-content{scroll-margin-top:calc(var(--tmc-header-height,170px) + 12px)}
+@media(min-width:801px){#summary{top:calc(var(--tmc-header-height,82px) + 12px)}}
+@media(max-width:800px){.offer>div>.btn{width:100%}.house-interiors img{height:auto}.house-intro{padding-bottom:18px}}
+
+@media(min-width:801px){.house-gallery.house-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* R23 : navigation mobile repliable, sans rangées d'onglets. */
+.menu-toggle,.mobile-call{display:none}
+@media(max-width:800px){
+ header{padding:10px 4%;flex-wrap:nowrap;gap:12px;min-height:70px}
+ header .brand{flex:1;min-width:0}
+ header>.call{display:none}
+ .menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:100px;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--green);font-weight:700}
+ .menu-icon{display:block;width:18px;height:14px;border-block:2px solid currentColor;position:relative}
+ .menu-icon:after{content:'';position:absolute;left:0;right:0;top:4px;border-top:2px solid currentColor}
+ header nav{display:none;position:absolute;top:100%;left:0;right:0;width:100%;padding:8px 4% 14px;background:white;border-bottom:1px solid var(--line);box-shadow:0 12px 20px #173f3820;max-height:calc(100dvh - var(--tmc-header-height,70px) - 12px);overflow-y:auto}
+ header.menu-open nav{display:flex;flex-direction:column;gap:0}
+ header nav a{display:flex;flex:none;justify-content:flex-start;align-items:center;text-align:left;white-space:normal;min-height:48px;padding:12px 14px;border-radius:6px;font-size:1rem}
+ header nav a.active{background:#edf4ef;color:var(--green)}
+ header nav a.active:after{display:none}
+ header nav .mobile-call{display:flex;margin-top:8px;background:var(--green);color:white;font-weight:700;justify-content:center}
+}
+
+.profile-reminder{padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#f4f8f5;font-size:.94rem}.profile-reminder a{text-decoration:underline;text-underline-offset:3px}
+.funding-choices{margin:0;padding:16px;border:1px solid var(--line);border-radius:7px;min-width:0}.funding-choices legend{font-weight:700;font-size:1rem;padding:0 4px}.funding-choices p{font-size:.94rem;color:var(--muted);margin-bottom:12px}.funding-choices label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;min-height:48px;border-top:1px solid var(--line);font-size:1rem;cursor:pointer}.funding-choices input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--orange)}
+
+/* R27 : espaces intérieurs regroupés sur ordinateur, toutes les photos conservées. */
+@media(min-width:801px){
+ .house-gallery.house-interiors{grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto auto}
+ .house-interiors button:nth-child(1){grid-area:1/1}.house-interiors button:nth-child(2){grid-area:2/1}
+ .house-interiors button:nth-child(3){grid-area:1/2/3/3}.house-interiors button:nth-child(4){grid-area:1/3/3/4}
+ .house-interiors button:nth-child(n+3) img{flex:1;min-height:0;object-fit:cover}
+}

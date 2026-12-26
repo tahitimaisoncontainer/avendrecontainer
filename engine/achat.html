@@ -1332,7 +1332,7 @@ function buildModal20(d){
     if(clientType==='public'){
       const sht_pap  = C20.CONTENEUR_HT*qty + C20.COUT_OP_HT*qty;
       const fht_pap  = Math.round(sht_pap*0.15);
-      const ftva_pap = Math.round(fht_pap*C20.TVA_RATE);
+      const ftva_pap = Math.round(fht_pap*0.16);
       const fttc_pap = fht_pap + ftva_pap;
       const r4 = tbody.insertRow();
       r4.innerHTML = `<td style="color:#e07030;font-weight:700">Frais de gestion, financement et mobilisation<br><small style="color:#c06020;font-weight:600">Commande publique (paiement différé)</small></td><td>1</td><td class="td-right" style="color:#e07030">${fttc_pap.toLocaleString('fr-FR')} XPF</td><td class="td-right" style="color:#e07030">${fttc_pap.toLocaleString('fr-FR')} XPF</td>`;
@@ -1365,7 +1365,7 @@ function buildModal20(d){
     const del_ht_m      = Math.round(d.delivery_cost/(1+tauxLivraison(TVA_RATE)));
     const total_ht_m    = C20.CONTENEUR_HT * qty + del_ht_m * qty + C20.COUT_OP_HT * qty;
     const frais_ht_m    = Math.round(total_ht_m * 0.15);
-    const frais_tva_m   = Math.round(frais_ht_m * TVA_RATE);
+    const frais_tva_m   = Math.round(frais_ht_m * 0.16);
     const frais_ttc_m   = frais_ht_m + frais_tva_m;
     const r4 = tbody.insertRow();
     r4.innerHTML = `<td style="color:#e07030;font-weight:700">Frais de gestion, financement et mobilisation<br><small style="color:#c06020;font-weight:600">Commande publique (paiement différé)</small></td><td>1</td><td class="td-right" style="color:#e07030">${frais_ttc_m.toLocaleString('fr-FR')} XPF</td><td class="td-right" style="color:#e07030">${frais_ttc_m.toLocaleString('fr-FR')} XPF</td>`;

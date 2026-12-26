@@ -1,1 +1,6 @@
-{"version":"OFFICIEL-2","based_on":"OFFICIEL-1","change":"TVA frais de gestion 16%","official_url":"https://tahitimaisoncontainer.github.io/avendrecontainer/"}
+{
+  "version": "OFFICIEL-3",
+  "based_on": "OFFICIEL-1",
+  "change": "Retrait bouton PDF du récapitulatif",
+  "official_url": "https://tahitimaisoncontainer.github.io/avendrecontainer/"
+}

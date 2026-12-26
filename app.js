@@ -181,7 +181,7 @@ function renderQuote(){
  if(isAm){if(state.profile==='public')h+='<p class="hint">Le coefficient commande publique du barème existant est détaillé dans les lignes et inclus dans le total.</p>';h+=`<div class="note"><b>Étude et plans, facturés séparément</b><br>Étude : ${esc(result.study||'à préciser')}.<br>Plan 2D : ${state.plan==='Oui, un plan coté'?'plan fourni à vérifier':result.plans?fmt(result.plans[0])+' XPF':'à préciser'}. Visuel 3D optionnel : ${result.plans?fmt(result.plans[1])+' XPF':'à préciser'}.<br>Ces prestations nécessitent un accord distinct.</div>`;}
  if(result.warnings?.length)h+='<details open><summary>À préciser avant confirmation</summary><ul class="details-list">'+result.warnings.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></details>';
  h+='<details class="answers" open><summary>Vos réponses</summary><dl>'+answers().map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl></details>';
- return h+'<div class="quote-finish"><h3>Votre récapitulatif est prêt</h3><p>Envoyez votre demande à TMC et recevez votre récapitulatif par email. Vous pouvez aussi télécharger le PDF.</p></div><p id="send-status" class="note full" role="status" hidden></p><div class="doc-actions"><button type="button" class="btn primary" id="send-request">Envoyer ma demande par email</button><button type="button" class="btn secondary" id="download-pdf">Télécharger le PDF</button><button type="button" class="btn secondary" data-step="0">Modifier mes choix</button><a class="btn secondary" href="#contact">Contacter TMC</a></div><p class="hint" style="margin-top:15px">Cette demande ne confirme ni commande ni réservation. TMC précisera la disponibilité, les conditions et la suite du projet.</p>';
+ return h+'<div class="quote-finish"><h3>Votre récapitulatif est prêt</h3><p>Envoyez votre demande à TMC et recevez votre récapitulatif par email.</p></div><p id="send-status" class="note full" role="status" hidden></p><div class="doc-actions"><button type="button" class="btn primary" id="send-request">Envoyer ma demande par email</button><button type="button" class="btn secondary" data-step="0">Modifier mes choix</button><a class="btn secondary" href="#contact">Contacter TMC</a></div><p class="hint" style="margin-top:15px">Cette demande ne confirme ni commande ni réservation. TMC précisera la disponibilité, les conditions et la suite du projet.</p>';
 }
 function renderSummary(){
  const am=state.mode==='amenagement',of=offerCurrent(),title=am?'Votre espace aménagé':state.mode==='offre'?of.ref:state.product==='20'?'Conteneur 20 DRY':'Conteneur 40 HC';
@@ -235,7 +235,7 @@ document.addEventListener('click',e=>{
   if(b.id==='cancel-reset')$('#reset-dialog').close();
   if(b.id==='confirm-reset'){$('#reset-dialog').close();const mode=state.mode,offer=state.offer;state={...defaults(),mode,offer};selectFlow(mode);setStepRoute();render();focusStep();}
  if(b.id==='send-request')sendRequest();
- if(b.id==='download-pdf')downloadPDF();
+
  if(b.id==='download-json')download(new Blob([JSON.stringify({version:'TMC-TEST-1',state,result},null,2)],{type:'application/json'}),state.reference+'.json');
   
  if(b.dataset.filter){$$('[data-filter]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});renderGallery(b.dataset.filter);}

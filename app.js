@@ -104,7 +104,7 @@ function calculate(){
  if(state.mode==='achat'){
   const d=syncBuy(),c=BW.TMCBridge.constants()[state.product==='20'?0:1],q=Number(state.qty),dest=TMC_DATA.communes[state.product==='20'?0:1].find(x=>x.name.replace(' (livraison incluse)','')===state.commune),delivery=Number(dest?.value)||0,rate=/au quai/.test(state.commune)?0:c.TVA_RATE,dh=Math.round(delivery/(1+rate))*q,oh=c.COUT_OP_HT*q;
   const lines=[{poste:`${q} × conteneur ${state.product==='20'?'20 DRY':'40 HC'} · HT`,value:c.CONTENEUR_HT*q},{poste:'Coûts opérationnels · HT',value:oh},{poste:isOther()?'Fret maritime · à chiffrer':`Transport ${state.commune} · HT`,value:isOther()?null:dh},{poste:'TVA sur les opérations et le transport',value:Math.round(oh*c.COUT_OP_TVA_RATE)+Math.round(dh*rate)}];
-  if(state.profile==='public'&&!isOther()){const ht=Math.round((c.CONTENEUR_HT*q+oh+dh)*.15);lines.push({poste:'Gestion commande publique · TTC',value:ht+Math.round(ht*c.TVA_RATE)});}
+  if(state.profile==='public'&&!isOther()){const ht=Math.round((c.CONTENEUR_HT*q+oh+dh)*.15);lines.push({poste:'Gestion commande publique · TTC',value:ht+Math.round(ht*0.16)});}
   return {total:BW.TMCBridge.total(),lines,data:d,partial:isOther(),warnings:isOther()?['Fret maritime et livraison à destination à chiffrer. Le montant affiché est une base départ Papeete.']:[]};
  }
  if(state.mode==='offre'){

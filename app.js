@@ -27,6 +27,11 @@ function setStepRoute(){const hash='#'+flowRoute()+'/'+(state.step+1);if(locatio
 
 const defaults=()=>({mode:'achat',product:'20',profile:'particulier',qty:1,n20:1,n40:0,usage:'Logement',formule:'Clé en main sans assainissement',prestations:[],surface:13,surfaceManual:false,implantation:'Assemblés en un seul bâtiment',commune:'Papeete',ile:'',acces:"Oui, l'accès est dégagé",livraison:'Jusqu’au terrain, avec déchargement et pose',terrain:'',indivision:'',plan:'',budget:'',financement:'',decision:'',delai:'',nom:'',prenom:'',email:'',tel:'',structure:'',message:'',details:'',parcelle:'',step:0,reference:'TMC-'+new Date().toLocaleDateString('fr-CA',{timeZone:'Pacific/Tahiti'}).replaceAll('-','')+'-'+Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()});
 let state=defaults(),enginesReady=false,result=null;
+const onDemand=()=>state.mode==='amenagement';
+// L'onglet sur mesure a son propre formulaire (surmesure.js) : partir sans réponse cochée d'avance.
+function prepareOnDemand(){if(onDemand()&&!state.sm)state={...state,...SURMESURE.blank(),step:0};}
+const lastStep=()=>onDemand()?SURMESURE.DONE:3;
+
 try{const saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved)state={...state,...saved};}catch{}
 let drafts={};
 try{drafts=JSON.parse(sessionStorage.getItem(KEY+'-drafts')||'{}')||{};}catch{}
@@ -39,17 +44,18 @@ function selectFlow(mode){
   // Reprendre les coordonnées déjà saisies dans l'autre parcours, sans remplacer une réponse existante.
   if(contactKeys.every(k=>!state[k]))contactKeys.forEach(k=>state[k]=previous[k]);
  }
+ prepareOnDemand();
  if(mode==='offre'){
   const offer=offerCurrent()||TMC_DATA.offers[0];state.offer=offer.ref;state.product=offer.type;
   if(!offer.communes.some(c=>c[0]===state.commune))state.commune=offer.communes[0][0];
- }else if(!getCommunes().includes(state.commune))state.commune='Papeete';
+ }else if(!onDemand()&&!getCommunes().includes(state.commune))state.commune='Papeete';
 }
 let BW,AW;
 // Liens de comparaison : seuls les choix publics sont transportés dans l’URL.
 // Les coordonnées et le message restent dans la session, sans être exposés.
 const openingChoices=new URLSearchParams(location.search);
 if(['achat','amenagement','offre'].includes(openingChoices.get('mode'))){
- state.mode=openingChoices.get('mode');state.step=0;
+ state.mode=openingChoices.get('mode');state.step=0;prepareOnDemand();
  if(['20','40'].includes(openingChoices.get('produit')))state.product=openingChoices.get('produit');
  const selectedOffer=TMC_DATA.offers.find(o=>o.ref===openingChoices.get('offre'));
  if(state.mode==='offre'){
@@ -65,7 +71,7 @@ if(['achat','amenagement','offre'].includes(openingChoices.get('mode'))){
 function syncDisplayLink(){
  const url=new URL(location.href);
  if(!['achat','configurateur','devis-occasion'].includes(url.hash.slice(1).split('/')[0])||!url.searchParams.has('mode'))return;
- url.searchParams.delete('v');url.searchParams.set('rev','OFFICIEL-1');
+ url.searchParams.delete('v');url.searchParams.set('rev','OFFICIEL-6');
  url.searchParams.set('mode',state.mode);url.searchParams.set('produit',state.product);
  url.searchParams.set('commune',state.commune);url.searchParams.set('quantite',String(state.qty));url.searchParams.set('profil',state.profile);
  if(state.mode==='offre')url.searchParams.set('offre',state.offer);else url.searchParams.delete('offre');
@@ -95,7 +101,7 @@ function syncBuy(){
  return BW.TMCBridge.data();
 }
 function syncAm(){
- AW.S={besoin:'Aménager un conteneur',reference:state.reference,profil:profileLabels[state.profile],usage:state.usage,n20:state.n20,n40:state.n40,surface:String(state.surface),implantation:state.implantation,commune:state.commune,ile:state.ile,livraison:state.livraison,acces:state.acces,formule:state.formule,prestationsPerso:state.prestations.join(' · '),prestationsDetailsPerso:state.details,nom:[state.nom,state.prenom].filter(Boolean).join(' '),mail:state.email,tel:state.tel,structure:structureName(),msg:state.message,terrain:state.terrain,indivision:state.indivision,droitUsage:state.indivision,parcelle:state.parcelle,plan:state.plan,enveloppe:state.budget,financement:state.financement,decision:state.decision,delai:state.delai,detailsProjet:state.details};
+ AW.S={besoin:'Aménager un conteneur',reference:state.reference,profil:profileLabels[state.profile],usage:state.usage,n20:state.n20,n40:state.n40,surface:String(state.surface),implantation:state.implantation,commune:state.commune,ile:state.ile,livraison:state.livraison,acces:state.acces,emplacement:state.adresse||state.secteur||'',formule:state.formule,prestationsPerso:state.prestations.join(' · '),prestationsDetailsPerso:state.details,nom:[state.nom,state.prenom].filter(Boolean).join(' '),mail:state.email,tel:state.tel,structure:structureName(),msg:state.message,terrain:state.terrain,indivision:state.indivision,droitUsage:state.indivision,parcelle:state.parcelle,plan:state.plan,enveloppe:state.budget,financement:state.financement,decision:state.decision,delai:state.delai,detailsProjet:state.details};
  AW.S.modules=AW.libelleMod();AW.appliquerFormule();
  return AW.estimationProjet();
 }
@@ -112,7 +118,7 @@ function calculate(){
   return {total:of.price+of.margin+tva+cost,lines:[{poste:'Conteneur occasion · '+of.ref,value:of.price},{poste:'Frais opérationnels · HT',value:of.margin},{poste:'TVA opérations · 16 %',value:tva},{poste:'Transport · '+state.commune,value:cost}],warnings:[...(of.type==='40'?['État du 40 HC : trous au plafond à reboucher et joints des portes à reprendre. Un grand volume à valoriser pour votre prochain projet.']:[]),'Une seule unité par offre. Vérifiez la disponibilité auprès de TMC au moment de conclure l’achat.']};
  }
  const e=syncAm(),lines=e.lignes.map(l=>({poste:l.poste,value:l.haut,low:l.bas}));
- if(e.haut!==null){const subtotal=lines.reduce((s,l)=>s+l.value,0),rounded=AW.arrondiHaut(subtotal,100000);if(rounded!==subtotal)lines.push({poste:'Arrondi global du barème existant',value:rounded-subtotal});if(state.profile==='public')lines.push({poste:'Coefficient commande publique du barème existant',value:e.haut-rounded});}
+ if(e.haut!==null){const subtotal=lines.reduce((s,l)=>s+l.value,0),rounded=e.transportSepare?subtotal:AW.arrondiHaut(subtotal,100000);if(rounded!==subtotal)lines.push({poste:'Arrondi global du barème existant',value:rounded-subtotal});if(state.profile==='public')lines.push({poste:'Coefficient commande publique du barème existant',value:e.haut-rounded});}
  return {total:e.haut,low:e.bas,lines,warnings:e.manquants,am:e,partial:true,study:AW.tarifEtude(),plans:AW.prixPlan(),personal:AW.formulePersonnalisee()};
 }
 function renderProject(){
@@ -167,12 +173,9 @@ function renderContact(){
 }
 // Réponses saisies aux étapes précédentes, reprises au récapitulatif et dans le PDF.
 function answers(){
- const am=state.mode==='amenagement',list=[['Intention',intentionLabel()],['Profil',profileLabels[state.profile]],['Structure',structureName()]];
- if(am)list.push(['Usage principal',state.usage],['Formule',state.formule],['Prestations souhaitées',state.formule==='Je choisis mes prestations'?state.prestations.join(', '):''],['Implantation',state.implantation],['Précisions',state.details]);
- list.push(['Destination',state.commune+(isOther()&&state.ile?' · '+state.ile:'')]);
- if(am)list.push(['Livraison',state.livraison],['Accès camion-grue',state.acces],['Terrain',state.terrain],['Droits d’usage ou accord des propriétaires',state.indivision],['N° de parcelle',state.parcelle]);
- list.push([am?'Date de livraison souhaitée':'Échéance souhaitée',state.delai]);
- if(am)list.push(['Plan ou croquis',state.plan],['Budget prévu',state.budget],['Financement',state.financement],[state.profile==='particulier'?'Décision':'Validation interne',state.decision]);
+ if(onDemand())return SURMESURE.answers().filter(([,v])=>String(v??'').trim());
+ const list=[['Intention',intentionLabel()],['Profil',profileLabels[state.profile]],['Structure',structureName()]];
+ list.push(['Destination',state.commune+(isOther()&&state.ile?' · '+state.ile:'')],['Échéance souhaitée',state.delai]);
  list.push(['Message',state.message]);
  return list.filter(([,v])=>String(v??'').trim());
 }
@@ -188,60 +191,82 @@ function renderQuote(){
  return h+'<div class="quote-finish"><h3>Votre récapitulatif est prêt</h3><p>Envoyez votre demande à TMC et recevez votre récapitulatif par email.</p></div><p id="send-status" class="note full" role="status" hidden></p><div class="doc-actions"><button type="button" class="btn primary" id="send-request">Envoyer ma demande par email</button><button type="button" class="btn secondary" data-step="0">Modifier mes choix</button></div><p class="hint" style="margin-top:15px">Cette demande ne confirme ni commande ni réservation. TMC précisera la disponibilité, les conditions et la suite du projet.</p>';
 }
 function renderSummary(){
- const am=state.mode==='amenagement',of=offerCurrent(),title=am?'Votre espace aménagé':state.mode==='offre'?of.ref:state.product==='20'?'Conteneur 20 DRY':'Conteneur 40 HC';
+ const am=onDemand(),live=am&&enginesReady?SURMESURE.price():null,of=offerCurrent(),title=am?'Votre espace aménagé':state.mode==='offre'?of.ref:state.product==='20'?'Conteneur 20 DRY':'Conteneur 40 HC';
  const photo=am?'10-amenagement-cuisine.jpg':state.mode==='offre'?of.folder+'/'+of.photos[0]:state.product==='20'?'conteneur-20dry.png':'conteneur-40HC.png';
- const value=!result?'Chargement…':result.total===null?'À chiffrer':fmt(result.total);
+ const value=live?live.value.replace(' XPF',''):!result?'Chargement…':result.total===null?'À chiffrer':fmt(result.total);
  const illustration=am?`<div class="plan-preview static-illustration"><img src="assets/illustration-amenagement-coupe.png" alt="Illustration en coupe d’un conteneur aménagé avec chambre, salle d’eau et séjour-cuisine"><span>Illustration d’aménagement · visuel non contractuel</span></div>`:state.mode==='achat'?`<div class="catalog-visual"><img src="assets/${photo}" alt="${esc(title)} · visuel à fond transparent"><span>Visuel illustratif · ${state.product==='20'?'20 pieds DRY':'40 pieds HC'}</span></div>`:`<img src="assets/${photo}" alt="${esc(title)}">`;
- $('#summary').innerHTML=`${illustration}<div class="summary-inner"><small>VOTRE PROJET EN DIRECT</small><h3>${title}</h3><div class="sum-row"><span>Conteneurs</span><b>${am?state.n20+' × 20’ + '+state.n40+' × 40’':state.mode==='offre'?'1 unité':state.qty+' unité'+(state.qty>1?'s':'')}</b></div>${am?'<div class="sum-row"><span>Surface indicative</span><b>'+esc(state.surface)+' m²</b></div>':''}<div class="sum-row"><span>Destination</span><b>${esc(state.commune)}</b></div><div class="sum-row"><span>Profil</span><b>${esc({particulier:'Particulier',entreprise:'Entreprise',public:'Public',association:'Association'}[state.profile])}</b></div><div style="margin-top:22px"><small>${am?'PRIX INDICATIF'+(result?.personal?' · REPÈRE STANDARD':' · À PARTIR DE'):'TOTAL ESTIMÉ TTC'}</small><div class="sum-total">${value}${result?.total!==null&&result?' <em>XPF</em>':''}</div></div><p>${am?'Hors étude et plan 2D. Options et contraintes à préciser.':result?.partial?'Base départ Papeete · fret à chiffrer.':state.mode==='offre'?'Transport selon la commune. Disponibilité à confirmer.':'Coûts opérationnels et transport calculés selon la commune.'}</p>${am&&result?.study?'<div class="summary-details"><p>Étude séparée : <b>'+esc(result.study)+'</b></p></div>':''}<div class="summary-details">Disponibilité et conditions à confirmer auprès de TMC.</div></div>`;
+ $('#summary').innerHTML=`${illustration}<div class="summary-inner"><small>VOTRE PROJET EN DIRECT</small><h3>${title}</h3><div class="sum-row"><span>Conteneurs</span><b>${am?(+state.n20+ +state.n40?state.n20+' × 20’ + '+state.n40+' × 40’':'À préciser'):state.mode==='offre'?'1 unité':state.qty+' unité'+(state.qty>1?'s':'')}</b></div>${am?'<div class="sum-row"><span>Surface indicative</span><b>'+(state.surface?esc(state.surface)+' m²':'À préciser')+'</b></div>':''}<div class="sum-row"><span>Destination</span><b>${esc((am?SURMESURE.place():state.commune)||'À préciser')}</b></div><div class="sum-row"><span>Profil</span><b>${esc({particulier:'Particulier',entreprise:'Entreprise',public:'Public',association:'Association'}[state.profile]||'À préciser')}</b></div><div style="margin-top:22px"><small>${am?'PRIX INDICATIF'+(live&&!live.prefix?'':result?.personal?' · REPÈRE STANDARD':' · À PARTIR DE'):'TOTAL ESTIMÉ TTC'}</small><div class="sum-total">${value}${(live?live.value.endsWith('XPF'):result?.total!==null&&result)?' <em>XPF</em>':''}</div></div><p>${am?'Hors étude et plan 2D. Options et contraintes à préciser.':result?.partial?'Base départ Papeete · fret à chiffrer.':state.mode==='offre'?'Transport selon la commune. Disponibilité à confirmer.':'Coûts opérationnels et transport calculés selon la commune.'}</p>${am&&result?.study?'<div class="summary-details"><p>Étude séparée : <b>'+esc(result.study)+'</b></p></div>':''}<div class="summary-details">Disponibilité et conditions à confirmer auprès de TMC.</div></div>`;
 }
 function render(){
- const copy={achat:['Acheter un conteneur','Vente de conteneurs bruts','Choisissez votre conteneur, sa livraison et vos coordonnées pour préparer le devis.'],amenagement:['Estimer mon projet','Aménagement sur mesure','Décrivez votre aménagement, sa destination et vos coordonnées pour obtenir une estimation.'],offre:['Devis pour une occasion','Conteneur d’occasion','Vérifiez l’offre choisie, sa destination et vos coordonnées pour préparer le devis.']}[state.mode];
+ const copy={achat:['Acheter un conteneur','Vente de conteneurs bruts','Choisissez votre conteneur, sa livraison et vos coordonnées pour préparer le devis.'],amenagement:['Estimer mon projet','Aménagement sur mesure','Répondez à quelques questions. Le prix indicatif se met à jour à chaque réponse.'],offre:['Devis pour une occasion','Conteneur d’occasion','Vérifiez l’offre choisie, sa destination et vos coordonnées pour préparer le devis.']}[state.mode];
+ const onDemandFlow=onDemand(),labels=onDemandFlow?SURMESURE.titles:stepLabels;
+ $('#configurateur').classList.toggle('sm-flow',onDemandFlow);
  $('#flow-title').textContent=copy[0];$('#flow-eyebrow').textContent=copy[1];$('#flow-intro').textContent=copy[2];
  if(enginesReady)result=calculate();
- $('#step-content').innerHTML=[renderProject,renderDelivery,renderContact,renderQuote][state.step]();
+ $('#step-content').innerHTML=onDemandFlow?SURMESURE.render(state.step)+'<p id="sm-send-status" class="note" role="status" hidden></p>':[renderProject,renderDelivery,renderContact,renderQuote][state.step]();
+ renderSteps(onDemandFlow);
  $$('.steps button').forEach(b=>{b.classList.toggle('current',+b.dataset.step===state.step);b.setAttribute('aria-current',+b.dataset.step===state.step?'step':'false');});
- $('#step-progress').textContent='Étape '+(state.step+1)+' sur 4 · '+stepLabels[state.step];
- $('#previous').hidden=state.step===0;$('#next').hidden=state.step===3;$('#next').textContent=['Choisir la livraison','Renseigner mes coordonnées','Voir mon récapitulatif',''][state.step];$('#next').disabled=!enginesReady;$('#error').textContent='';renderSummary();renderProjectStatus();persist();
+ $('#step-progress').textContent=state.step<labels.length?'Étape '+(state.step+1)+' sur '+labels.length+' · '+labels[state.step]:'';
+ $('#previous').hidden=onDemandFlow?[0,SURMESURE.SENT,SURMESURE.DONE].includes(state.step):state.step===0;
+ $('#next').hidden=onDemandFlow?[SURMESURE.SENT,SURMESURE.DONE].includes(state.step):state.step===3;
+ $('#next').textContent=onDemandFlow?(state.step===SURMESURE.EXTRA?'Terminer':state.step===SURMESURE.FORM_STEPS-1?'Envoyer':'Continuer'):['Choisir la livraison','Renseigner mes coordonnées','Voir mon récapitulatif',''][state.step];
+ $('#previous').textContent=onDemandFlow?'Retour':'Étape précédente';
+ $('.step-actions').classList.toggle('empty',$('#previous').hidden&&$('#next').hidden);$('#next').disabled=!enginesReady;$('#error').textContent='';renderSummary();renderProjectStatus();persist();
+}
+// Quatre étapes pour l'achat et les occasions, cinq pour le sur mesure.
+const buySteps=$('.steps').innerHTML;
+function renderSteps(onDemandFlow){
+ const nav=$('.steps'),flow=onDemandFlow?'sm':'achat';
+ if((nav.dataset.flow||'achat')!==flow){nav.innerHTML=onDemandFlow?SURMESURE.steps.map((label,i)=>`<button type="button" data-step="${i}">${i+1} <span>${label}</span></button>`).join(''):buySteps;nav.dataset.flow=flow;}
 }
 function renderProjectStatus(){
- const label=state.mode==='amenagement'?'Aménagement':state.mode==='offre'?'Occasion':'Conteneur brut';
- const price=!result?'Calcul en cours…':result.total===null?'Sur étude':(state.mode==='amenagement'?'À partir de ':'')+fmt(result.total)+' XPF TTC';
- $('#project-status').innerHTML='<div><strong>'+label+'</strong><span>'+esc(state.commune)+'</span></div><div class="status-price"><strong>'+price+'</strong><span>'+(state.mode==='amenagement'?'Montant indicatif, hors étude':result?.partial?'Fret à chiffrer séparément':'Selon vos choix et la livraison')+'</span></div>';
+ if(onDemand()){
+  const p=enginesReady?SURMESURE.price():{value:'Calcul en cours…',note:''};
+  $('#live-price').innerHTML=esc(p.prefix||p.note)+'<b>'+esc(p.value)+'</b>'+(p.prefix?esc(p.note):'');
+  $('#project-status').innerHTML='<div><strong>Aménagement sur mesure</strong><span>'+esc(SURMESURE.place()||'Lieu à préciser')+'</span></div><div class="status-price"><strong>'+esc(p.value)+'</strong><span>'+esc(p.prefix?p.prefix+', '+p.note+', hors étude':p.note)+'</span></div>';
+  return;
+ }
+ const label=state.mode==='offre'?'Occasion':'Conteneur brut';
+ const price=!result?'Calcul en cours…':result.total===null?'Sur étude':fmt(result.total)+' XPF TTC';
+ $('#project-status').innerHTML='<div><strong>'+label+'</strong><span>'+esc(state.commune)+'</span></div><div class="status-price"><strong>'+price+'</strong><span>'+(result?.partial?'Fret à chiffrer séparément':'Selon vos choix et la livraison')+'</span></div>';
 }
 function validate(step){
- if(step===0){if(state.mode==='amenagement'&&(!Number.isInteger(+state.n20)||!Number.isInteger(+state.n40)||+state.n20<0||+state.n40<0||+state.n20>60||+state.n40>60||+state.n20+ +state.n40<1))return ['Indiquez au moins un conteneur, avec des quantités entières de 0 à 60.','n20'];if(state.mode==='amenagement'&&(!Number.isFinite(+state.surface)||+state.surface<=0))return ['Indiquez une surface supérieure à zéro.','surface'];if(state.mode==='amenagement'&&state.formule==='Je choisis mes prestations'&&!state.prestations.length)return ['Sélectionnez au moins une prestation.'];}
+ // Les communes viennent du moteur : pas de contrôle avant son chargement (voir init).
+ if(onDemand())return enginesReady?SURMESURE.validate(step):null;
  if(step===1&&isOther()&&!state.ile.trim())return ['Précisez l’île et la commune de destination.','ile'];
- if(step===2){if(!['projet','curieux'].includes(state.intention))return ['Indiquez où vous en êtes.','intention'];if(!state.nom.trim())return ['Indiquez votre nom.','nom'];if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email))return ['Indiquez une adresse email valide.','email'];if(state.tel.replace(/\D/g,'').length<6)return ['Indiquez un numéro de téléphone valide.','tel'];if(state.profile!=='particulier'&&!state.structure.trim())return ['Indiquez le nom de votre structure.','structure'];if(state.mode==='amenagement'&&!state.plan)return ['Précisez si vous disposez d’un plan ou d’un croquis.','plan'];if(state.mode==='amenagement'&&!state.budget)return ['Sélectionnez le budget prévu pour l’ensemble du projet.','budget'];}
+ if(step===2){if(!['projet','curieux'].includes(state.intention))return ['Choisissez si vous avez un projet ou souhaitez simplement vous renseigner.','intention'];if(!state.nom.trim())return ['Indiquez votre nom.','nom'];if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email))return ['Indiquez une adresse email valide.','email'];if(state.tel.replace(/\D/g,'').length<6)return ['Indiquez un numéro de téléphone valide.','tel'];if(state.profile!=='particulier'&&!state.structure.trim())return ['Indiquez le nom de votre structure.','structure'];}
  return null;
 }
 function goStep(step){
- if(!Number.isInteger(step)||step<0||step>3)return;
- if(step>state.step){for(let i=0;i<step;i++){const err=validate(i);if(err){state.step=i;setStepRoute();render();showError(...err);return;}}}
+ if(typeof requestSending!=='undefined'&&requestSending)return;
+ if(!Number.isInteger(step)||step<0||step>lastStep())return;
+ if(onDemand()&&step>=SURMESURE.SENT&&!state.envoye)step=SURMESURE.FORM_STEPS-1;
+ if(step>state.step){for(let i=0;i<Math.min(step,onDemand()?SURMESURE.FORM_STEPS:step);i++){const err=validate(i);if(err){state.step=i;setStepRoute();render();if(onDemand())SURMESURE.showErrors(i);else showError(...err);return;}}}
  state.step=step;setStepRoute();render();focusStep();
 }
+function submitOnDemand(extra=false){return sendCustomRequest(extra);}
 function changeMode(mode){selectFlow(mode);state.step=0;render();}
 document.addEventListener('click',e=>{
  if(e.target.closest('.skip-link')){e.preventDefault();$('#contenu').focus();return;}
  const b=e.target.closest('button');if(!b)return;
+ if(typeof requestSending!=='undefined'&&requestSending)return;
  if(b.id==='choose-offer'){const target=$('#home-choice-title');target.focus({preventScroll:true});$('#choix-offres').scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;}
  if(b.dataset.mode)changeMode(b.dataset.mode);
  if(b.dataset.product){state.product=b.dataset.product;if(!getCommunes().includes(state.commune))state.commune=getCommunes()[0];render();}
  if(b.dataset.step!==undefined)goStep(+b.dataset.step);
+ if(b.dataset.unit){SURMESURE.setUnits(+state.n20+(b.dataset.unit==='n20'?+b.dataset.delta:0),+state.n40+(b.dataset.unit==='n40'?+b.dataset.delta:0));const id=b.id;render();document.getElementById(id)?.focus({preventScroll:true});}
  if(b.dataset.start){
   selectFlow(b.dataset.start==='amenagement'?'amenagement':'achat');
   if(state.mode==='achat')state.product=b.dataset.start;
-  if(!getCommunes().includes(state.commune))state.commune='Papeete';
+  if(!onDemand()&&!getCommunes().includes(state.commune))state.commune='Papeete';
   state.step=0;render();location.hash=flowRoute()+'/1';
  }
  if(b.dataset.offer){selectFlow('offre');state.offer=b.dataset.offer;state.product=offerCurrent().type;state.commune=offerCurrent().communes[0][0];state.step=0;render();location.hash='devis-occasion/1';}
  if(b.id==='previous')goStep(state.step-1);
  if(b.id==='reset')$('#reset-dialog').showModal();
   if(b.id==='cancel-reset')$('#reset-dialog').close();
-  if(b.id==='confirm-reset'){$('#reset-dialog').close();const mode=state.mode,offer=state.offer;state={...defaults(),mode,offer};selectFlow(mode);setStepRoute();render();focusStep();}
+  if(b.id==='confirm-reset'){$('#reset-dialog').close();const mode=state.mode,offer=state.offer;state={...defaults(),mode,offer};prepareOnDemand();selectFlow(mode);setStepRoute();render();focusStep();}
  if(b.id==='send-request')sendRequest();
-
- if(b.id==='download-json')download(new Blob([JSON.stringify({version:'TMC-TEST-1',state,result},null,2)],{type:'application/json'}),state.reference+'.json');
-  
  if(b.dataset.filter){$$('[data-filter]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});renderGallery(b.dataset.filter);}
  if(b.dataset.photo){const d=$('#lightbox');d.querySelector('img').src=b.dataset.photo;d.querySelector('img').alt=b.dataset.caption;d.querySelector('p').textContent=b.dataset.caption;d.showModal();}
  if(b.id==='legal')$('#legal-dialog').showModal();if(b.classList.contains('close'))b.closest('dialog').close();
@@ -251,33 +276,46 @@ $$('#lightbox,#legal-dialog').forEach(d=>d.addEventListener('click',e=>{const r=
 // Reconstruire l'étape en gardant les rubriques ouvertes et la position du clavier.
 function renderKeepingPlace(target){
  const attr=['data-key','data-prestation','data-financement'].find(a=>target.hasAttribute(a)),value=attr&&target.getAttribute(attr);
+ if(target.id){const id=target.id;render();document.getElementById(id)?.focus({preventScroll:true});return;}
  const open=$$('.optional-details').map(d=>d.open);render();$$('.optional-details').forEach((d,i)=>d.open=!!open[i]);
  $$('#config-form ['+attr+']').find(x=>x.getAttribute(attr)===value)?.focus({preventScroll:true});
 }
-$('#config-form').addEventListener('submit',e=>{e.preventDefault();if(enginesReady&&state.step<3)goStep(state.step+1);});
+$('#config-form').addEventListener('submit',e=>{e.preventDefault();if(!enginesReady)return;
+ if(onDemand()){if(state.step===SURMESURE.FORM_STEPS-1)submitOnDemand();else if(state.step===SURMESURE.EXTRA)submitOnDemand(true);else if(state.step<SURMESURE.FORM_STEPS)goStep(state.step+1);return;}
+ if(state.step<3)goStep(state.step+1);});
 $('#config-form').addEventListener('input',e=>{
  const k=e.target.dataset.key;if(!k)return;
  if(e.target.hasAttribute('aria-invalid'))clearFieldError();
  if(k==='profile'&&state.profile!==e.target.value){state.financement='';state.decision='';}
- state[k]=e.target.type==='number'?Number(e.target.value):e.target.value;
+ const value=e.target.type==='number'?Number(e.target.value):e.target.value;
+ if(onDemand()){SURMESURE.change(k,value);SURMESURE.clearError(k);}else state[k]=value;
  if(k==='surface')state.surfaceManual=true;
  if(['n20','n40'].includes(k)&&!state.surfaceManual){state.surface=+state.n20*13+ +state.n40*28;const surfaceInput=$('[data-key=surface]');if(surfaceInput)surfaceInput.value=state.surface;}
  if(enginesReady){result=calculate();renderSummary();renderProjectStatus();}persist();
 });
 $('#config-form').addEventListener('change',e=>{
+ if(e.target.dataset.choice){SURMESURE.change(e.target.dataset.choice,e.target.value);renderKeepingPlace(e.target);return;}
  if(e.target.dataset.financement){
+  if(onDemand())state.envoye=false;
   const config=financingOptions[state.profile],v=e.target.dataset.financement,exclusive=config.options.find(o=>o.label===v)?.exclusive;
   let chosen=String(state.financement||'').split(' · ').filter(x=>x&&x!==v);
   if(e.target.checked){chosen=exclusive?[]:chosen.filter(x=>!config.options.find(o=>o.label===x)?.exclusive);chosen.push(v);}
   state.financement=chosen.join(' · ');renderKeepingPlace(e.target);return;
  }
  const k=e.target.dataset.key;
- if(e.target.dataset.prestation){const v=e.target.dataset.prestation;state.prestations=state.prestations.filter(x=>x!==v&&x!=='À définir ensemble');if(e.target.checked){if(v==='À définir ensemble')state.prestations=[];state.prestations.push(v);}}
+ if(e.target.dataset.prestation){if(onDemand())state.envoye=false;const v=e.target.dataset.prestation;state.prestations=state.prestations.filter(x=>x!==v&&x!=='À définir ensemble');if(e.target.checked){if(v==='À définir ensemble')state.prestations=[];state.prestations.push(v);}}
  if(k==='offer'){state.product=offerCurrent().type;state.commune=offerCurrent().communes[0][0];}
  if(k==='commune'&&!isOther())state.ile='';
  if(['offer','commune','formule','profile'].includes(k)||e.target.dataset.prestation)renderKeepingPlace(e.target);
 });
+// Revenir à la première étape incomplète si l'adresse demande une étape plus lointaine.
+function limitStep(){
+ if(onDemand()&&state.step>=SURMESURE.SENT&&!state.envoye)state.step=SURMESURE.FORM_STEPS-1;
+ const count=Math.min(state.step,onDemand()?SURMESURE.FORM_STEPS:3);
+ for(let i=0;i<count;i++)if(validate(i)){state.step=i;history.replaceState(null,'','#'+flowRoute()+'/'+(i+1));break;}
+}
 function route(){
+ if(typeof requestSending!=='undefined'&&requestSending){history.replaceState(null,'','#'+flowRoute()+'/'+(state.step+1));return;}
  closeMobileMenu();
  const [requested,rawStep]=location.hash.slice(1).split('/');
  const flowModes={configurateur:'amenagement',achat:'achat','devis-occasion':'offre'};
@@ -289,9 +327,8 @@ function route(){
  $$('header nav a').forEach(a=>{const active=a.hash==='#'+activeRoute;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  if(isFlow){
   const step=Number(rawStep)-1;
-  if(rawStep&&Number.isInteger(step)&&step>=0&&step<=3){
-   state.step=step;
-   for(let i=0;i<step;i++){if(validate(i)){state.step=i;history.replaceState(null,'','#'+flowRoute()+'/'+(i+1));break;}}
+  if(rawStep&&Number.isInteger(step)&&step>=0&&step<=lastStep()){
+   state.step=step;limitStep();
   }
   render();
  }
@@ -332,7 +369,7 @@ const photos=[['06-maison-container-exterieur.jpg','Maison conteneur · extérie
 function renderGallery(filter='all'){$('#gallery').innerHTML=photos.filter(p=>filter==='all'||p[2]===filter).map(([src,t])=>`<button data-photo="assets/${src}" data-caption="${esc(t)}"><img loading="lazy" src="assets/${src}" alt="${esc(t)}"><span>${t}</span></button>`).join('');}
 function renderOffers(){$('#offers').innerHTML=TMC_DATA.offers.map(o=>`<article class="offer"><div class="offer-photos">${o.photos.slice(0,2).map((p,i)=>`<button type="button" data-photo="assets/${o.folder}/${p}" data-caption="${o.ref} · photo du conteneur"><img src="assets/${o.folder}/${p}" alt="${o.type} pieds d’occasion ${o.ref} · photo ${i+1}, agrandir"></button>`).join('')}</div><div><small>${o.ref} · UNITÉ UNIQUE</small><h2>Conteneur ${o.type==='20'?'20 DRY':'40 HC'} d’occasion</h2><p>${o.type==='20'?'Extérieur portant la rouille de surface visible sur les photos. Intérieur sec, plancher bois et portes décrits dans l’offre existante.':'Un grand volume à valoriser pour votre prochain projet. Des trous au plafond sont à reboucher et les joints des portes sont à reprendre. Une occasion à remettre en état selon vos besoins.'}</p><div class="thumbs">${o.photos.map(p=>`<button type="button" data-photo="assets/${o.folder}/${p}" data-caption="${o.ref} · photo du conteneur"><img src="assets/${o.folder}/${p}" alt="Voir une photo de ${o.ref}"></button>`).join('')}</div><strong>${fmt(o.price+o.margin+Math.round(o.margin*.16))} <small>XPF TTC</small></strong><p>Hors transport. Le tarif livré dépend de votre commune.</p><p class="offer-availability">Vérifiez la disponibilité auprès de TMC au moment de conclure l’achat.</p><button class="btn primary" data-offer="${o.ref}">Calculer mon prix livré</button></div></article>`).join('');}
 async function init(){
- try{await Promise.all(['#buy-engine','#am-engine'].map(s=>new Promise((resolve,reject)=>{const f=$(s),limit=setTimeout(()=>reject(new Error('Le moteur de calcul ne répond pas.')),25000);function ready(){clearTimeout(limit);resolve();}if(f.contentDocument?.readyState==='complete'&&f.contentWindow?.location.href!=='about:blank')ready();else f.addEventListener('load',ready,{once:true});})));BW=$('#buy-engine').contentWindow;AW=$('#am-engine').contentWindow;if(!BW.TMCBridge||!AW.estimationProjet)throw new Error('Moteur de calcul incomplet.');enginesReady=true;render();}
+ try{await Promise.all(['#buy-engine','#am-engine'].map(s=>new Promise((resolve,reject)=>{const f=$(s),limit=setTimeout(()=>reject(new Error('Le moteur de calcul ne répond pas.')),25000);function ready(){clearTimeout(limit);resolve();}if(f.contentDocument?.readyState==='complete'&&f.contentWindow?.location.href!=='about:blank')ready();else f.addEventListener('load',ready,{once:true});})));BW=$('#buy-engine').contentWindow;AW=$('#am-engine').contentWindow;if(!BW.TMCBridge||!AW.estimationProjet)throw new Error('Moteur de calcul incomplet.');enginesReady=true;if(onDemand()&&!$('#configurateur').hidden)limitStep();render();}
  catch(e){$('#error').textContent='Calculateur indisponible : '+e.message;toast('Le calculateur n’a pas pu charger. Actualisez la page ou contactez TMC.');}
 }
 renderGallery();renderOffers();route();init();

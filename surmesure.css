@@ -1,0 +1,56 @@
+/* Formulaire de l'onglet sur mesure (surmesure.js) */
+.sm-question{border:0;padding:0;margin:26px 0 0;scroll-margin-top:126px}
+.sm-field{margin-top:16px;scroll-margin-top:126px}
+.sm-question legend,.sm-question h3{padding:0;margin:0 0 4px;font-size:1.15rem;line-height:1.3;font-weight:700}
+.sm-hint{margin:4px 0 0;color:#53645f;font-size:.94rem}
+.sm-options{display:grid;gap:8px;margin-top:10px}
+.sm-options.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sm-option{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:12px;border:1.5px solid #cfdad6;border-radius:9px;background:#fff;cursor:pointer;scroll-margin-bottom:110px}
+.sm-option input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--green)}
+.sm-option b{display:block;font-weight:500}
+.sm-option small,#config-form .sm-counter small{letter-spacing:normal;font-weight:400;text-transform:none}
+.sm-option small{display:block;font-size:.875rem;line-height:1.4;color:#53645f}
+.sm-option:has(:checked){border-color:var(--green);background:#e6efeb}
+.sm-option:has(:focus-visible){outline:3px solid #e58a68;outline-offset:2px}
+.sm-option input:focus-visible{outline:0}
+.sm-error{margin:7px 0 0;color:#aa361a;font-size:.94rem;font-weight:600}
+.sm-error:empty{display:none}
+.sm-counter{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 8px 8px 14px;border:1.5px solid #cfdad6;border-radius:9px}
+.sm-counter small{display:block;color:#53645f;font-size:.875rem}
+.sm-plusminus{display:flex;align-items:center;gap:4px}
+.sm-plusminus button{width:44px;height:44px;border:0;border-radius:8px;background:#e6efeb;font-size:1.5rem;line-height:1;cursor:pointer}
+.sm-plusminus button:disabled{opacity:.4;cursor:default}
+.sm-plusminus output{width:34px;text-align:center;font-size:1.25rem;font-weight:700}
+.sm-included{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;padding:15px;border-radius:9px;background:#eef4f0}
+.sm-included h3{margin:0 0 3px;font-size:1rem}.sm-included p{margin:0;font-size:.94rem}
+.sm-low{margin-top:14px;padding:15px;border-radius:9px;background:#fbe5dc}
+.sm-low h3{margin:0 0 5px;font-size:1.05rem}.sm-low p{margin:0;font-size:.94rem}.sm-low .doc-actions{margin-top:12px}
+.sm-price{margin-top:22px;padding:18px;border-radius:11px;background:var(--green);color:#fff}
+.sm-price strong{display:block;margin:3px 0 6px;font-size:clamp(1.5rem,6vw,2rem);line-height:1.2}
+.sm-price p{margin:0;font-size:.94rem}
+.sm-price ul{list-style:none;margin:12px 0 0;padding:0}
+.sm-price li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid #ffffff40;font-size:.94rem}
+.sm-price li b{white-space:nowrap;font-weight:500}
+.sm-recap{margin:10px 0 0}
+.sm-recap>div{display:grid;grid-template-columns:minmax(84px,2fr) minmax(0,5fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);font-size:.94rem}
+.sm-recap dt{color:#53645f}.sm-recap dd{margin:0;padding:9px 0;overflow-wrap:anywhere;white-space:pre-line}
+.sm-recap button{min-height:44px;font-size:.94rem}
+.sm-next{margin:10px 0 0;padding-left:22px}.sm-next li{margin-bottom:7px}
+.sm-internal{margin-top:28px;padding:15px;border:1.5px dashed #c08a1c;border-radius:9px;background:#fff3d6}
+.sm-internal h3{margin:0 0 4px;font-size:1.1rem}.sm-internal>p{margin:0;font-size:.94rem}
+.sm-internal>div{margin-top:10px;padding:12px;border-radius:7px;background:#fff;overflow-wrap:anywhere}
+.sm-flow .field{font-weight:500}
+#live-price{display:none;margin:0;font-size:.875rem;line-height:1.25;color:#53645f}
+#live-price b{display:block;font-size:1.05rem;color:var(--ink)}
+.sm-flow .steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sm-flow .step-actions.empty{display:none}
+@media(max-width:800px){
+ .sm-flow .project-status{display:none}
+ .sm-flow #live-price{display:block;flex:1;align-self:center}
+ .sm-flow .step-actions{gap:8px}
+ .sm-flow .step-actions .btn{flex:0 0 auto;padding-inline:14px}
+ .sm-flow .sm-options.two .sm-option{padding:11px 10px;gap:9px}
+}
+@media(max-width:560px){.sm-included{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.sm-options.two{grid-template-columns:minmax(0,1fr)}.sm-flow .steps button span{font-size:.8rem}#live-price b{font-size:.95rem}}
+@media print{.sm-internal{display:none}}

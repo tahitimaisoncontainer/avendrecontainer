@@ -669,9 +669,9 @@ function estimationProjet(){
  if(["Logement","Hébergement ou tourisme","Bureau ou activité professionnelle","Atelier ou stockage aménagé","Sanitaires ou vestiaires"].indexOf(S.usage)<0)return sansPrix("Local ou équipements spécialisés : repère adapté à établir par TMC");
  if(!S.modules || S.modules==="À définir" || totalMod()<1)return sansPrix("Nombre de conteneurs à préciser");
  if(m>nMod("n20")*15+nMod("n40")*30)return sansPrix("Surface et conteneurs à vérifier avec TMC");
- if(totalMod()>1 && ["Assemblés en un seul bâtiment","Séparés, posés indépendamment"].indexOf(S.implantation)<0)return sansPrix("Implantation ou superposition à chiffrer avec TMC");
+ if(totalMod()>1 && ["Assemblés en un seul bâtiment","Séparés, posés indépendamment","Superposés, avec un étage"].indexOf(S.implantation)<0)return sansPrix("Implantation à préciser avec TMC");
  ajoute("Conteneurs et frais opérationnels TTC",plancherConteneurs());
- var c=comInfo(S.commune),transportLocal=c&&COM.indexOf(c)<22 && S.livraison==="Jusqu’au terrain, avec déchargement et pose" && S.acces==="Oui, l'accès est dégagé";
+ var c=comInfo(S.commune),transportLocal=c&&COM.indexOf(c)<22;
  if(atelier){
    // Décomposer l’ancien repère global : les coûts fixes ne diminuent plus avec la surface aménagée.
    // Taravao sert uniquement à retirer une provision de transport de la référence historique.
@@ -695,7 +695,8 @@ function estimationProjet(){
    manquants.push("Climatisation, équipements et prestations particulières hors repère standard, à chiffrer séparément");
  }
  if(prestation("Fondations ou plots"))ajoute("Provision de plots standard TTC",nombrePlotsCalcule()*BAREME.plot);
- if(transportLocal)ajoute("Transport Tahiti TTC, accès standard",nMod("n20")*arrondiHaut(c[1]*1.13)+nMod("n40")*arrondiHaut(c[2]*1.13));
+ if(transportLocal)ajoute("Transport des conteneurs vers "+libelleLieu()+" TTC",nMod("n20")*arrondiHaut(c[1]*1.13)+nMod("n40")*arrondiHaut(c[2]*1.13));
+ if(transportLocal){if(S.acces!=="Oui, l'accès est dégagé")manquants.push("Transport vers la commune compté. Moyens supplémentaires de grutage et de pose à chiffrer après vérification de l'accès.");}
  else manquants.push(fretSepare()?mentionTransport():S.livraison==="Au quai uniquement"?"Mise à disposition au quai à chiffrer":"Transport et grutage à chiffrer selon le lieu et l’accès");
  if(prestation("Assainissement et raccordements")){
    var ass=provisionAssainissement();if(ass)ajoute("Provision d’assainissement TTC",ass.bas,ass.haut);
@@ -706,7 +707,14 @@ function estimationProjet(){
  manquants.push("Raccordements extérieurs, terrasse et travaux particuliers du terrain hors prix de départ");
  if(S.profil==="Une administration publique")manquants.push("Disponibilité des crédits et conditions de commande à confirmer");
  var bas=lignes.reduce(function(a,l){return a+l.bas;},0),haut=lignes.reduce(function(a,l){return a+l.haut;},0),coefficient=estPublic()?COEF_PUBLIC:1;
- return {lignes:lignes,manquants:manquants,bas:Math.round(arrondiHaut(bas,100000)*coefficient),haut:Math.round(arrondiHaut(haut,100000)*coefficient),standard:true,complet:false};
+ var tr=lignes.find(function(l){return l.poste.indexOf("Transport des conteneurs vers ")===0;}),tb=tr?tr.bas:0,th=tr?tr.haut:0;
+ var rb=arrondiHaut(bas-tb,100000)-(bas-tb),rh=arrondiHaut(haut-th,100000)-(haut-th);
+ if(rb||rh)lignes.push({poste:"Arrondi du forfait aménagement",bas:rb,haut:rh});
+ var supplementSuperposition=S.implantation==="Superposés, avec un étage"&&totalMod()>=2?(totalMod()===2?1200000:1800000):0;
+ if(supplementSuperposition){lignes.push({poste:totalMod()===2?"Supplément superposition TTC, un escalier extérieur et une coursive à l’étage compris":"Supplément superposition TTC, un escalier extérieur, un intérieur et une coursive à l’étage compris",bas:supplementSuperposition,haut:supplementSuperposition});manquants.push("Superposition : implantation, structure porteuse, charges et ancrages à valider par l'étude technique.");}
+ var independants=S.implantation==="Séparés, posés indépendamment"&&totalMod()>1?180000:0;
+ if(independants){var amenagement=lignes.find(function(l){return l.poste.indexOf("Aménagement")===0;})||lignes[0];amenagement.bas+=independants;amenagement.haut+=independants;}
+ return {lignes:lignes,manquants:manquants,bas:Math.round((bas+rb)*coefficient)+supplementSuperposition+independants,haut:Math.round((haut+rh)*coefficient)+supplementSuperposition+independants,standard:true,complet:false,transportSepare:true,supplementSuperposition:supplementSuperposition};
 }
 function estimPlancher(){return estimationProjet().bas;}
 function tauxPlancher(){return atelierCleEnMain()?TARIF_ATELIER_GLOBAL:BAREME.amenagement[0];}
@@ -1417,7 +1425,7 @@ function vigilance(){
     if(S.implantation==="Séparés, posés indépendamment")
       m.push("  Modules séparés : équipements et raccordements dupliqués, autant de livraisons que de modules. Chiffrez module par module.");
     if(S.implantation==="Superposés, avec un étage")
-      m.push("  Superposition : structure porteuse, escalier et étude de charge à prévoir. Ne chiffrez pas au m² courant.");
+      m.push("  Superposition : supplément avec escalier(s) compris dans l'estimation ; structure porteuse et étude de charge à valider techniquement.");
     if(S.plan==="Non, rien pour l'instant")
       m.push("  Aucun plan : demandez une photo du terrain et un croquis à main levée.");
   }
@@ -1715,8 +1723,8 @@ function courrierHtml(interne){
  if(calc && formulePersonnalisee()){
    h+='<p style="font-size:26px;font-weight:bold;color:#b94b21">'+prixRepere(e)+'</p><p>'+esc(texteReperePersonnalise(e)).replace(/\n/g,"<br>")+'</p>';
  }else if(calc){
-   var transport=e.lignes.some(function(l){return l.poste.indexOf("Transport Tahiti")===0;});
-   h+='<p style="font-size:28px;font-weight:bold;color:#b94b21;margin:8px 0">À partir de '+fmt(e.haut)+' XPF TTC</p><p><b>Base prévue :</b> '+esc(perimetreForfait())+'.</p><p>'+(transport?'Transport local avec accès standard compris.':esc(mentionTransport()))+'</p><p style="font-size:13px">'+esc(optionsHorsForfait())+'</p><p style="font-size:13px">Prix de départ non contractuel, hors étude et plan 2D. L’étude précisera les quantités, équipements, contraintes et suppléments pour établir votre devis personnalisé.</p>';
+   var transport=e.lignes.some(function(l){return l.poste.indexOf("Transport des conteneurs vers ")===0;});
+   h+='<p style="font-size:28px;font-weight:bold;color:#b94b21;margin:8px 0">À partir de '+fmt(e.haut)+' XPF TTC</p><p><b>Base prévue :</b> '+esc(perimetreForfait())+'.</p><p>'+(transport?(S.acces==="Oui, l'accès est dégagé"?'Transport vers la commune, déchargement et pose standard compris.':'Transport vers la commune compris. Grutage et pose à confirmer après vérification de l’accès.'):esc(mentionTransport()))+'</p><p style="font-size:13px">'+esc(optionsHorsForfait())+'</p><p style="font-size:13px">Prix de départ non contractuel, hors étude et plan 2D. L’étude précisera les quantités, équipements, contraintes et suppléments pour établir votre devis personnalisé.</p>';
  }else h+='<p>'+esc(messageEstimation(e))+'</p>';
  if(S.enveloppe)h+='<p style="font-size:13px"><b>Votre budget prévu :</b> '+esc(S.enveloppe)+'.</p>';
  h+='</div>';
@@ -1810,4 +1818,3 @@ rendre();
 </script>
 </body>
 </html>
-

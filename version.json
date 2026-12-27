@@ -1,6 +1,6 @@
 {
-  "version": "OFFICIEL-3",
+  "version": "OFFICIEL-4",
   "based_on": "OFFICIEL-1",
-  "change": "Retrait bouton PDF du récapitulatif",
+  "change": "Retrait Contacter TMC au récapitulatif",
   "official_url": "https://tahitimaisoncontainer.github.io/avendrecontainer/"
 }

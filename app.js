@@ -154,8 +154,12 @@ function renderDecision(){
  const previous=state.decision&&!values.includes(state.decision)?[[state.decision,'Réponse déjà saisie : '+state.decision]]:[];
  return select(question,'decision',[['','Choisir une réponse'],...values,...previous],'full');
 }
+function intentionLabel(value=state.intention){return value==='curieux'?'Je suis juste curieux':value==='projet'?'J’ai un projet à chiffrer':'À préciser';}
+function intentionBanner(){return '<p style="padding:14px;border:2px solid #c75126"><strong>Intention : '+esc(intentionLabel())+'</strong>'+(state.intention==='curieux'?'<br>Demande d’information, sans projet défini.':'')+'</p>';}
+function renderIntention(scope='project'){const value=scope==='project'?state.intention:'';return '<fieldset class="intention-choice"><legend>Où en êtes-vous ? *</legend><p>Pour adapter notre réponse à votre besoin.</p>'+[['projet','J’ai un projet à chiffrer'],['curieux','Je suis juste curieux']].map(([v,label])=>'<label><input type="radio" required name="intention" data-key="intention" value="'+v+'" '+(value===v?'checked':'')+'><span>'+label+'</span></label>').join('')+'</fieldset>';}
+
 function renderContact(){
- let html='<h2>Personnaliser votre récapitulatif</h2><p class="profile-reminder">Profil retenu : <strong>'+esc(profileLabels[state.profile])+'</strong>. <a href="#'+flowRoute()+'/1">Modifier dans Besoin</a></p><p class="hint">Vos coordonnées servent à préparer votre récapitulatif et à vous l’envoyer si vous transmettez votre demande. Les champs marqués * sont obligatoires.</p><div class="fields">'+field('Nom *','nom')+field('Prénom','prenom');
+ let html=renderIntention()+'<h2>Personnaliser votre récapitulatif</h2><p class="profile-reminder">Profil retenu : <strong>'+esc(profileLabels[state.profile])+'</strong>. <a href="#'+flowRoute()+'/1">Modifier dans Besoin</a></p><p class="hint">Vos coordonnées servent à préparer votre récapitulatif et à vous l’envoyer si vous transmettez votre demande. Les champs marqués * sont obligatoires.</p><div class="fields">'+field('Nom *','nom')+field('Prénom','prenom');
  if(state.profile!=='particulier')html+=field(({entreprise:'Nom de votre entreprise *',association:'Nom de votre association *',public:'Nom de votre organisme public *'}[state.profile]),'structure','text','full');
  html+=field('Email *','email','email')+field('Téléphone *','tel','tel');
  if(state.mode==='amenagement')html+=select('Plan ou croquis disponible *','plan',[['','Choisir une réponse'],"Oui, un plan coté","Un croquis à main levée","Non, rien pour l'instant"],'full')+select('Budget prévu pour l’ensemble du projet *','budget',[['','Choisir un budget'],'2 à 3 millions XPF','3 à 5 millions XPF','5 à 10 millions XPF','10 à 20 millions XPF','20 à 30 millions XPF','30 à 50 millions XPF','50 millions XPF et plus',"Je ne sais pas encore, j'ai besoin d'être conseillé"],'full')+'</div><details class="optional-details"><summary>Financement et validation (facultatif)</summary><div class="fields">'+renderFinancing()+renderDecision()+'</div></details><div class="fields">';
@@ -163,7 +167,7 @@ function renderContact(){
 }
 // Réponses saisies aux étapes précédentes, reprises au récapitulatif et dans le PDF.
 function answers(){
- const am=state.mode==='amenagement',list=[['Profil',profileLabels[state.profile]],['Structure',structureName()]];
+ const am=state.mode==='amenagement',list=[['Intention',intentionLabel()],['Profil',profileLabels[state.profile]],['Structure',structureName()]];
  if(am)list.push(['Usage principal',state.usage],['Formule',state.formule],['Prestations souhaitées',state.formule==='Je choisis mes prestations'?state.prestations.join(', '):''],['Implantation',state.implantation],['Précisions',state.details]);
  list.push(['Destination',state.commune+(isOther()&&state.ile?' · '+state.ile:'')]);
  if(am)list.push(['Livraison',state.livraison],['Accès camion-grue',state.acces],['Terrain',state.terrain],['Droits d’usage ou accord des propriétaires',state.indivision],['N° de parcelle',state.parcelle]);
@@ -207,7 +211,7 @@ function renderProjectStatus(){
 function validate(step){
  if(step===0){if(state.mode==='amenagement'&&(!Number.isInteger(+state.n20)||!Number.isInteger(+state.n40)||+state.n20<0||+state.n40<0||+state.n20>60||+state.n40>60||+state.n20+ +state.n40<1))return ['Indiquez au moins un conteneur, avec des quantités entières de 0 à 60.','n20'];if(state.mode==='amenagement'&&(!Number.isFinite(+state.surface)||+state.surface<=0))return ['Indiquez une surface supérieure à zéro.','surface'];if(state.mode==='amenagement'&&state.formule==='Je choisis mes prestations'&&!state.prestations.length)return ['Sélectionnez au moins une prestation.'];}
  if(step===1&&isOther()&&!state.ile.trim())return ['Précisez l’île et la commune de destination.','ile'];
- if(step===2){if(!state.nom.trim())return ['Indiquez votre nom.','nom'];if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email))return ['Indiquez une adresse email valide.','email'];if(state.tel.replace(/\D/g,'').length<6)return ['Indiquez un numéro de téléphone valide.','tel'];if(state.profile!=='particulier'&&!state.structure.trim())return ['Indiquez le nom de votre structure.','structure'];if(state.mode==='amenagement'&&!state.plan)return ['Précisez si vous disposez d’un plan ou d’un croquis.','plan'];if(state.mode==='amenagement'&&!state.budget)return ['Sélectionnez le budget prévu pour l’ensemble du projet.','budget'];}
+ if(step===2){if(!['projet','curieux'].includes(state.intention))return ['Indiquez où vous en êtes.','intention'];if(!state.nom.trim())return ['Indiquez votre nom.','nom'];if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email))return ['Indiquez une adresse email valide.','email'];if(state.tel.replace(/\D/g,'').length<6)return ['Indiquez un numéro de téléphone valide.','tel'];if(state.profile!=='particulier'&&!state.structure.trim())return ['Indiquez le nom de votre structure.','structure'];if(state.mode==='amenagement'&&!state.plan)return ['Précisez si vous disposez d’un plan ou d’un croquis.','plan'];if(state.mode==='amenagement'&&!state.budget)return ['Sélectionnez le budget prévu pour l’ensemble du projet.','budget'];}
  return null;
 }
 function goStep(step){

@@ -26,11 +26,12 @@ async function sendRequest(){
  try{
   if(state.mode==='amenagement'){
    syncAm();
-   if(!delivery.tmc){status.textContent='Transmission de votre projet à TMC…';await send({service_id:'service_i0e49ke',template_id:'template_u84704l',template_params:{to_email:'tahitimaisoncontainer@gmail.com',subject:AW.objetEmailTmc(),message_html:AW.courrierHtml(true),reply_to:state.email}});delivery.tmc=true;rememberDelivery(delivery);await new Promise(resolve=>setTimeout(resolve,1200));}
-   if(!delivery.client){status.textContent='Envoi de votre récapitulatif…';await send({service_id:'service_i0e49ke',template_id:'template_u84704l',template_params:{to_email:state.email,subject:'Votre projet d’aménagement TMC · '+state.reference,message_html:AW.courrierHtml(false),reply_to:'tahitimaisoncontainer@gmail.com'}});delivery.client=true;}
+   if(!delivery.tmc){status.textContent='Transmission de votre projet à TMC…';await send({service_id:'service_i0e49ke',template_id:'template_u84704l',template_params:{to_email:'tahitimaisoncontainer@gmail.com',subject:(state.intention==='curieux'?'[INFORMATION — CURIEUX] ':'[PROJET] ')+AW.objetEmailTmc(),message_html:intentionBanner()+AW.courrierHtml(true),reply_to:state.email}});delivery.tmc=true;rememberDelivery(delivery);await new Promise(resolve=>setTimeout(resolve,1200));}
+   if(!delivery.client){status.textContent='Envoi de votre récapitulatif…';await send({service_id:'service_i0e49ke',template_id:'template_u84704l',template_params:{to_email:state.email,subject:'Votre projet d’aménagement TMC · '+state.reference,message_html:intentionBanner()+AW.courrierHtml(false),reply_to:'tahitimaisoncontainer@gmail.com'}});delivery.client=true;}
   }else{
    const payload=prepareEmailPayload();if(!payload)throw new Error('La préparation du devis a échoué.');
-   BW.switchProduct(state.product);payload.template_params.detail_html=(payload.template_params.detail_html||'')+BW.devisResponseButtons(payload.template_params);
+   payload.template_params.message='Intention : '+intentionLabel()+'\n'+(payload.template_params.message||'');payload.template_params.msg_row='Intention : '+intentionLabel()+' — '+(payload.template_params.msg_row||'');
+   BW.switchProduct(state.product);payload.template_params.detail_html=intentionBanner()+(payload.template_params.detail_html||'')+BW.devisResponseButtons(payload.template_params);
    status.textContent='Envoi de votre demande et du devis…';await send(payload);
   }
   delivery.accepted=true;rememberDelivery(delivery);status.textContent='Votre demande a été envoyée. Retrouvez votre récapitulatif dans votre boîte mail, y compris les courriers indésirables. Référence : '+state.reference+'.';button.textContent='Demande envoyée';
